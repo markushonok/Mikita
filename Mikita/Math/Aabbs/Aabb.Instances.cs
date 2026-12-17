@@ -1,4 +1,5 @@
 using Mikita.Math.Vectors;
+using Mikita.Math.Vectors.Planar;
 using Mikita.Math.Vectors.Spatial;
 using Mikita.Measurement.Sizes;
 using System.Numerics;
@@ -7,6 +8,14 @@ namespace Mikita.Math.Aabbs;
 
 public static class Aabb
 	{
+		public static Aabb2D<T> With<T>
+			(
+				ValueVector2D<T> min,
+				ValueVector2D<T> max
+			)
+			where T: struct, INumber<T>
+			=> new(min, max);
+
 		public static Aabb3D<T> With<T>(ISize3D<T> size)
 			where T: INumber<T>, IRootFunctions<T>
 			=> Aabb.WithSize(Vectors.Vector.WithAxes(size));

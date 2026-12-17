@@ -75,6 +75,28 @@ public static class ScopedStepTest
 			}
 
 		[Fact]
+		public static async Task CancellableInitializerWithoutReleaseRunsPattern()
+			{
+				var received = new List<string?>();
+				var step = Step.NewScoped
+					(
+						initialize: cancel => Task.FromResult<string?>(null),
+						pattern: value =>
+							{
+								received.Add(value);
+								return Nothing();
+							},
+						CancellationToken.None
+					);
+
+				await step.Do();
+				await step.Undo();
+
+				received.Count.ShouldBe(1);
+				received[0].ShouldBeNull();
+			}
+
+		[Fact]
 		public static async Task NonNullInitializerKeepsThePatternNonNull()
 			{
 				var lengths = new List<int>();

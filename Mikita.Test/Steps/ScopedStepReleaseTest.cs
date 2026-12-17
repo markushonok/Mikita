@@ -93,6 +93,47 @@ public static class ScopedStepReleaseTest
 				released.ShouldBeFalse();
 			}
 
+		[Fact]
+		public static async Task CancellationWithoutReleaseCancelsInitialization()
+			{
+				var entered = NewCompletion;
+				var sameToken = false;
+				var patternRan = false;
+				var step = Walk.Of
+					(
+						cancel =>
+							[
+								Step.NewScoped
+									(
+										initialize: async token =>
+											{
+												sameToken = token == cancel;
+												entered.SetResult();
+												await Task.Delay
+													(
+														Timeout.Infinite,
+														token
+													);
+												return 1;
+											},
+										pattern: value =>
+											{
+												patternRan = true;
+												return Step.Forward(delegate {}).AsAsync;
+											},
+										cancel
+									)
+							]
+					);
+				var execution = step.Do();
+				await entered.Task;
+				await step.Undo();
+
+				execution.IsCanceled.ShouldBeTrue();
+				sameToken.ShouldBeTrue();
+				patternRan.ShouldBeFalse();
+			}
+
 		private static TaskCompletionSource NewCompletion
 			=> new(TaskCreationOptions.RunContinuationsAsynchronously);
 	}

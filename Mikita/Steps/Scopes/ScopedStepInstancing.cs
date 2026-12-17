@@ -54,6 +54,25 @@ public static class ScopedStepInstancing
 							);
 					}
 
+				/// <summary>
+				/// Owns a cancellable acquisition for the pattern lifetime. The
+				/// acquired value needs no release after the pattern is undone or
+				/// fails.
+				/// </summary>
+				public static IAsyncStep NewScoped<T>
+					(
+						CancellableTask<T> initialize,
+						Func<T, IAsyncStep> pattern,
+						CancellationToken cancel
+					)
+					=> Step.NewScoped
+						(
+							initialize,
+							release: x => Task.CompletedTask,
+							pattern,
+							cancel
+						);
+
 				public static IAsyncStep NewScoped<T>
 					(
 						CancellableTask<T> initialize,
