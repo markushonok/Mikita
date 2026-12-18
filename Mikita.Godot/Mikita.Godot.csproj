@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<RootNamespace>Mikita.Godot</RootNamespace>
 		<PackageId>Mikita.Godot</PackageId>
-		<Version>0.1.0-alpha</Version>
+		<Version>0.1.0-alpha.2</Version>
 		<Authors>Markushonok</Authors>
 		<Description>Godot-specific extensions and integrations for Mikita.</Description>
 		<PackageProjectUrl>https://github.com/markushonok/Mikita</PackageProjectUrl>
