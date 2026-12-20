@@ -1,12 +1,10 @@
 namespace Mikita.Graphics.Colors;
 
-public interface Color<out T>
-	{
-		T Red { get; }
-		
-		T Green { get; }
-		
-		T Blue { get; }
-		
-		T Alpha { get; }
-	}
+public readonly record struct Color<T>
+	(
+		T Red,
+		T Green,
+		T Blue,
+		T Alpha
+	)
+	: IColor<T>;

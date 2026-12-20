@@ -1,6 +1,6 @@
 namespace Mikita.Math.Ranges;
 
-public sealed record Range<T>
+public readonly record struct Range<T>
 	(
 		T Min,
 		T Max
