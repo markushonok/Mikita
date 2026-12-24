@@ -13,12 +13,12 @@ public sealed class Array2D<T>
 		public Size2D<int> Size
 			=> size;
 
-		public T this[IIndex2D index]
+		public T this[Index2D index]
 			{
 				get => source[Inlined(index)];
 				set => source[Inlined(index)] = value;
 			}
 
-		private int Inlined(IIndex2D index)
+		private int Inlined(Index2D index)
 			=> index.InlineTo(size);
 	}

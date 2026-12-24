@@ -7,7 +7,7 @@ public static class IndexBox
 	{
 		public static IEnumerable<Index2D> With
 			(
-				IIndex2D position,
+				Index2D position,
 				Size2D<int> size
 			)
 			{

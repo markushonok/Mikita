@@ -5,5 +5,5 @@ namespace Mikita.Structs.Arrays;
 public interface IReadOnlyArray2D<out T>
 	: ISized2D<int>
 	{
-		T this[IIndex2D index] { get; }
+		T this[Index2D index] { get; }
 	}

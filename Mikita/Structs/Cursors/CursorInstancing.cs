@@ -55,7 +55,7 @@ public static class CursorInstancing
 			{
 				public ArrayCursor2D<T> CursorTo
 					(
-						IIndex2D index
+						Index2D index
 					)
 					=> new(array, index);
 			}

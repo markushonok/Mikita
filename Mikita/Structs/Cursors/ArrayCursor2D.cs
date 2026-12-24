@@ -10,7 +10,7 @@ namespace Mikita.Structs.Cursors;
 public sealed class ArrayCursor2D<T>
 	(
 		IRef<IArray2D<T?>> array,
-		IIndex2D index
+		Index2D index
 	)
 	: ICursor<T>
 	{
@@ -27,14 +27,14 @@ public sealed class ArrayCursor2D<T>
 				array.Value[index] = item;
 			}
 
+		private InvalidOperationException OccupiedCellException
+			=> new($"Cell at {index} is already occupied.");
+
 		public void Remove()
 			{
 				if (this.IsNone) throw EmptyCellException;
 				array.Value[index] = default;
 			}
-
-		private InvalidOperationException OccupiedCellException
-			=> new($"Cell at {index} is already occupied.");
 
 		private InvalidOperationException EmptyCellException
 			=> new($"Cell at {index} is empty.");
