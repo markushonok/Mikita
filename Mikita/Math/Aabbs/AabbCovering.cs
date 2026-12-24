@@ -5,12 +5,12 @@ namespace Mikita.Math.Aabbs;
 
 public static class AabbCovering
 	{
-		extension<T>(IAabb3D<T> outer)
-			where T: struct, INumber<T>, IRootFunctions<T>
+		extension<T>(Aabb3D<T> outer)
+			where T: struct, INumber<T>
 			{
 				public bool NotCovers
 					(
-						IAabb3D<T> inner
+						Aabb3D<T> inner
 					)
 					=> !outer.Covers(inner);
 
@@ -22,7 +22,7 @@ public static class AabbCovering
 
 				public bool Covers
 					(
-						IAabb3D<T> inner
+						Aabb3D<T> inner
 					)
 					{
 						var isAInside

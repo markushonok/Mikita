@@ -27,15 +27,15 @@ public static class AabbInstancing
 						Vector3D<T> min,
 						Vector3D<T> max
 					)
-					where T: struct, INumber<T>, IRootFunctions<T>
+					where T: struct, INumber<T>
 					=> new(min, max);
 
 				public static Aabb3D<T> WithSize<T>(Vector3D<T> size)
-					where T: struct, INumber<T>, IRootFunctions<T>
+					where T: struct, INumber<T>
 					=> new
 						(
-							Min: size * -T.CreateChecked(0.5),
-							Max: size * T.CreateChecked(0.5)
+							Min: size / T.CreateChecked(-2),
+							Max: size / T.CreateChecked(2)
 						);
 			}
 	}

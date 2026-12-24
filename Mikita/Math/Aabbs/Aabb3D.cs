@@ -3,10 +3,12 @@ using System.Numerics;
 
 namespace Mikita.Math.Aabbs;
 
-public sealed record Aabb3D<T>
+/// <summary>
+/// An axis-aligned three-dimensional bounding box.
+/// </summary>
+public readonly record struct Aabb3D<T>
 	(
 		Vector3D<T> Min,
 		Vector3D<T> Max
 	)
-	: IAabb3D<T>
-	where T: struct, INumber<T>, IRootFunctions<T>;
+	where T: struct, INumber<T>;

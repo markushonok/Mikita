@@ -16,9 +16,8 @@ public static class AabbTest
 				aabb.Min.ShouldBe(min);
 				aabb.Max.ShouldBe(max);
 
-				var bounds = (IAabb2D<int>) aabb;
-				bounds.Min.X.ShouldBe(min.X);
-				bounds.Max.Y.ShouldBe(max.Y);
+				aabb.Min.X.ShouldBe(min.X);
+				aabb.Max.Y.ShouldBe(max.Y);
 			}
 
 		[Fact]
@@ -31,5 +30,51 @@ public static class AabbTest
 					);
 
 				aabb.Center().ShouldBe(Vector.PointingTo(x: 10, y: 20));
+			}
+
+		[Fact]
+		public static void CoversContainedBoundsAndPoints()
+			{
+				var outer = Aabb.With
+					(
+						min: Vector.PointingTo(x: 0.0, y: 0.0, z: 0.0),
+						max: Vector.PointingTo(x: 4.0, y: 6.0, z: 8.0)
+					);
+				var inner = Aabb.With
+					(
+						min: Vector.PointingTo(x: 1.0, y: 2.0, z: 3.0),
+						max: Vector.PointingTo(x: 2.0, y: 3.0, z: 4.0)
+					);
+
+				outer.Covers(inner).ShouldBeTrue();
+				outer.Covers(Vector.PointingTo(x: 2.0, y: 2.0, z: 2.0))
+					.ShouldBeTrue();
+				outer.Covers(Vector.PointingTo(x: 5.0, y: 2.0, z: 2.0))
+					.ShouldBeFalse();
+				outer.Size.ShouldBe
+					(
+						Vector.PointingTo(x: 4.0, y: 6.0, z: 8.0)
+					);
+				outer.MaxLength.ShouldBe(8.0);
+			}
+
+		[Fact]
+		public static void SplitsIntoOctants()
+			{
+				var aabb = Aabb.With
+					(
+						min: Vector.PointingTo(x: 0, y: 0, z: 0),
+						max: Vector.PointingTo(x: 2, y: 4, z: 6)
+					);
+
+				var octant = aabb.OctantAt
+					(
+						x: 1,
+						y: 0,
+						z: 1
+					);
+
+				octant.Min.ShouldBe(Vector.PointingTo(x: 1, y: 0, z: 3));
+				octant.Max.ShouldBe(Vector.PointingTo(x: 2, y: 2, z: 6));
 			}
 	}
