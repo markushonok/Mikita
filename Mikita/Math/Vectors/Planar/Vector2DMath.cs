@@ -5,13 +5,16 @@ using System.Numerics;
 
 namespace Mikita.Math.Vectors.Planar;
 
+/// <summary>
+/// Provides arithmetic operations for two-dimensional vectors.
+/// </summary>
 public static class Vector2DMath
 	{
 		extension(Vector)
 			{
 				public static Vector2D<T> InMiddleBetween<T>
 					(
-						IReadOnlyCollection<IVector2D<T>> vectors
+						IReadOnlyCollection<Vector2D<T>> vectors
 					)
 					where T: struct, INumber<T>
 					=> vectors.Aggregate((left, right) => left + right)
@@ -26,76 +29,105 @@ public static class Vector2DMath
 					=> (a + b) / T.CreateChecked(2);
 			}
 
-		extension<T>(IVector2D<T> vector)
+		extension<T>(Vector2D<T> vector)
 			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public Vector2D<T> LimitLengthTo(T limit)
 					=> vector.Normal * T.Min(vector.Length, limit);
 			}
 
-		extension<T>(IVector2D<T> vector)
+		extension<T>(Vector2D<T>)
 			where T: struct, INumber<T>
 			{
+				/// <summary>
+				/// Adds two vectors component-wise.
+				/// </summary>
 				public static Vector2D<T> operator +
 					(
-						IVector2D<T> augend,
-						IVector2D<T> addend
+						Vector2D<T> augend,
+						Vector2D<T> addend
 					)
-					=> Vector.PointingTo
+					=> new
 						(
 							augend.X + addend.X,
 							augend.Y + addend.Y
 						);
 
+				/// <summary>
+				/// Subtracts the second vector from the first component-wise.
+				/// </summary>
 				public static Vector2D<T> operator -
 					(
-						IVector2D<T> minuend,
-						IVector2D<T> subtrahend
+						Vector2D<T> minuend,
+						Vector2D<T> subtrahend
 					)
-					=> Vector.PointingTo
+					=> new
 						(
 							minuend.X - subtrahend.X,
 							minuend.Y - subtrahend.Y
 						);
 
+				/// <summary>
+				/// Scales both components by the multiplier.
+				/// </summary>
 				public static Vector2D<T> operator *
 					(
-						IVector2D<T> multiplicand,
+						Vector2D<T> multiplicand,
 						T multiplier
 					)
-					=> multiplicand * Vector.PointingTo(x: multiplier, y: multiplier);
+					=> new
+						(
+							multiplicand.X * multiplier,
+							multiplicand.Y * multiplier
+						);
 
+				/// <summary>
+				/// Multiplies two vectors component-wise.
+				/// </summary>
 				public static Vector2D<T> operator *
 					(
-						IVector2D<T> multiplicand,
-						IVector2D<T> multiplier
+						Vector2D<T> multiplicand,
+						Vector2D<T> multiplier
 					)
-					=> Vector.PointingTo
+					=> new
 						(
 							multiplicand.X * multiplier.X,
 							multiplicand.Y * multiplier.Y
 						);
 
+				/// <summary>
+				/// Divides both components by the divisor.
+				/// </summary>
 				public static Vector2D<T> operator /
 					(
-						IVector2D<T> dividend,
+						Vector2D<T> dividend,
 						T divisor
 					)
-					=> dividend / Vector.PointingTo(x: divisor, y: divisor);
+					=> new
+						(
+							dividend.X / divisor,
+							dividend.Y / divisor
+						);
 
+				/// <summary>
+				/// Divides both components by the coordinates of a size.
+				/// </summary>
 				public static Vector2D<T> operator /
 					(
-						IVector2D<T> dividend,
+						Vector2D<T> dividend,
 						Size2D<T> divisor
 					)
 					=> dividend / divisor.AsVector;
 
+				/// <summary>
+				/// Divides two vectors component-wise.
+				/// </summary>
 				public static Vector2D<T> operator /
 					(
-						IVector2D<T> dividend,
-						IVector2D<T> divisor
+						Vector2D<T> dividend,
+						Vector2D<T> divisor
 					)
-					=> Vector.PointingTo
+					=> new
 						(
 							dividend.X / divisor.X,
 							dividend.Y / divisor.Y

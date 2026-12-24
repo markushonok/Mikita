@@ -1,5 +1,5 @@
 using Mikita.Math.Aabbs;
-using Mikita.Math.Vectors.Planar;
+using Mikita.Math.Vectors;
 
 namespace Mikita.Test.Math;
 
@@ -8,8 +8,8 @@ public static class AabbTest
 		[Fact]
 		public static void AabbExposesItsBounds()
 			{
-				var min = new ValueVector2D<int>(2, 3);
-				var max = new ValueVector2D<int>(10, 20);
+				var min = Vector.PointingTo(x: 2, y: 3);
+				var max = Vector.PointingTo(x: 10, y: 20);
 
 				var aabb = Aabb.With(min, max);
 
@@ -26,10 +26,10 @@ public static class AabbTest
 			{
 				var aabb = Aabb.With
 					(
-						new ValueVector2D<int>(0, 10),
-						new ValueVector2D<int>(20, 30)
+						min: Vector.PointingTo(x: 0, y: 10),
+						max: Vector.PointingTo(x: 20, y: 30)
 					);
 
-				aabb.Center().ShouldBe(new Vector2D<int>(10, 20));
+				aabb.Center().ShouldBe(Vector.PointingTo(x: 10, y: 20));
 			}
 	}

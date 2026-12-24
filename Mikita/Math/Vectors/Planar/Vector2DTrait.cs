@@ -6,11 +6,11 @@ namespace Mikita.Math.Vectors.Planar;
 
 public static class Vector2DTrait
 	{
-		extension<T>(IVector2D<T> vector)
+		extension<T>(Vector2D<T> vector)
 			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public Vector2D<T> Sign
-					=> Vector.PointingTo
+					=> new
 						(
 							vector.X.TSign,
 							vector.Y.TSign

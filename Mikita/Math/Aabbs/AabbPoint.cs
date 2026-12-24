@@ -6,7 +6,7 @@ namespace Mikita.Math.Aabbs;
 
 public static class AabbPoint
 	{
-		public static IVector2D<T> Center<T>
+		public static Vector2D<T> Center<T>
 			(
 				this IAabb2D<T> aabb
 			)

@@ -12,8 +12,8 @@ public static class AabbInstancing
 			{
 				public static Aabb2D<T> With<T>
 					(
-						ValueVector2D<T> min,
-						ValueVector2D<T> max
+						Vector2D<T> min,
+						Vector2D<T> max
 					)
 					where T: struct, INumber<T>
 					=> new(min, max);

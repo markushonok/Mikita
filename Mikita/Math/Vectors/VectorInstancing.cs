@@ -24,6 +24,7 @@ public static class VectorInstancing
 						);
 
 				public static Vector2D<T> PointingTo<T>(T x, T y)
+					where T: struct
 					=> new(x, y);
 
 				public static Vector3D<T> PointingTo<T>(T x, T y, T z)
@@ -45,6 +46,7 @@ public static class VectorInstancing
 					(
 						IPoint2D<T> point
 					)
+					where T: struct
 					=> new(point.X, point.Y);
 			}
 	}

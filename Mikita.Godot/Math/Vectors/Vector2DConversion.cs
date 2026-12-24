@@ -7,7 +7,7 @@ using Vector2 = Godot.Vector2;
 
 namespace Mikita.Godot.Math.Vectors;
 
-public static class VectorConversion2D
+public static class Vector2DConversion
 	{
 		public static Vector2D<float> ToMikita
 			(
@@ -15,17 +15,11 @@ public static class VectorConversion2D
 			)
 			=> Vector.PointingTo(vector.X, vector.Y);
 
-		public static ValueVector2D<float> ToMikitaValue
-			(
-				this Vector2 vector
-			)
-			=> ValueVector.PointingTo(vector.X, vector.Y);
-
 		public static Vector2 ToGodot<T>
 			(
-				this IVector2D<T> vector
+				this Vector2D<T> vector
 			)
-			where T: INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>, IRootFunctions<T>
 			=> new
 				(
 					float.CreateChecked(vector.X),

@@ -1,8 +1,11 @@
 namespace Mikita.Math.Vectors.Planar;
 
-public sealed record Vector2D<T>
+/// <summary>
+/// A two-dimensional vector with numeric components.
+/// </summary>
+public readonly record struct Vector2D<T>
 	(
 		T X,
 		T Y
 	)
-	: IVector2D<T>;
+	where T: struct;
