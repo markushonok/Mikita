@@ -8,7 +8,7 @@ public static class IndexBox
 		public static IEnumerable<Index2D> With
 			(
 				IIndex2D position,
-				ISize2D<int> size
+				Size2D<int> size
 			)
 			{
 				for (var x = position.X; x < position.X + size.X; x++)

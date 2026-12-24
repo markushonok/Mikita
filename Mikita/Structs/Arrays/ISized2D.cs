@@ -2,7 +2,8 @@ using Mikita.Math.Sizes;
 
 namespace Mikita.Structs.Arrays;
 
-public interface ISized2D<out T>
+public interface ISized2D<T>
+	where T: struct
 	{
-		ISize2D<T> Size { get; }
+		Size2D<T> Size { get; }
 	}

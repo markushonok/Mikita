@@ -10,7 +10,7 @@ public static class Index
 
 		public static IEnumerable<IIndex2D> EachIn
 			(
-				ISize2D<int> size
+				Size2D<int> size
 			)
 			{
 				for (var y = 0; y < size.Y; y++)
@@ -20,7 +20,7 @@ public static class Index
 
 		extension(IIndex2D index)
 			{
-				public int InlineTo(ISize2D<int> size)
+				public int InlineTo(Size2D<int> size)
 				=> index.Y * size.X + index.X;
 			}
 	}

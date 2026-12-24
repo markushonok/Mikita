@@ -10,7 +10,7 @@ public static class AabbPoint
 			(
 				this IAabb2D<T> aabb
 			)
-			where T : INumber<T>
+			where T: struct, INumber<T>
 			=> (aabb.Min + aabb.Max) / T.CreateChecked(2);
 
 		public static IVector3D<T> Center<T>

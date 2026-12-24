@@ -1,15 +1,13 @@
 namespace Mikita.Math.Sizes;
 
-public sealed partial class Size2D<T>
+/// <summary>
+/// A two-dimensional extent with numeric coordinates.
+/// </summary>
+public readonly record struct Size2D<T>
 	(
-		T x,
-		T y
+		T X,
+		T Y
 	)
-	: ISize2D<T>
-	{
-		public T X => x;
-
-		public T Y => y;
-	}
+	where T: struct;
 
 public static class Size2D;

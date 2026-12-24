@@ -10,7 +10,7 @@ public static class ArrayResizing
 			{
 				public void ResizeTo
 					(
-						ISize2D<int> size
+						Size2D<int> size
 					)
 					=> reference.Value = reference.Value.ResizedTo(size);
 			}
@@ -19,7 +19,7 @@ public static class ArrayResizing
 			{
 				public IArray2D<T?> ResizedTo
 					(
-						ISize2D<int> size
+						Size2D<int> size
 					)
 					{
 						var result = Array.NewOf<T>(size);

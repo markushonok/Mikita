@@ -5,7 +5,7 @@ using System.Numerics;
 
 namespace Mikita.Math.Vectors.Planar;
 
-public static class VectorMath2D
+public static class Vector2DMath
 	{
 		extension(Vector)
 			{
@@ -13,7 +13,7 @@ public static class VectorMath2D
 					(
 						IReadOnlyCollection<IVector2D<T>> vectors
 					)
-					where T: INumber<T>
+					where T: struct, INumber<T>
 					=> vectors.Aggregate((left, right) => left + right)
 						/ T.CreateChecked(vectors.Count);
 
@@ -22,19 +22,19 @@ public static class VectorMath2D
 						Vector2D<T> a,
 						Vector2D<T> b
 					)
-					where T: INumber<T>
+					where T: struct, INumber<T>
 					=> (a + b) / T.CreateChecked(2);
 			}
 
 		extension<T>(IVector2D<T> vector)
-			where T: INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public Vector2D<T> LimitLengthTo(T limit)
 					=> vector.Normal * T.Min(vector.Length, limit);
 			}
 
 		extension<T>(IVector2D<T> vector)
-			where T: INumber<T>
+			where T: struct, INumber<T>
 			{
 				public static Vector2D<T> operator +
 					(
@@ -86,7 +86,7 @@ public static class VectorMath2D
 				public static Vector2D<T> operator /
 					(
 						IVector2D<T> dividend,
-						ISize2D<T> divisor
+						Size2D<T> divisor
 					)
 					=> dividend / divisor.AsVector;
 

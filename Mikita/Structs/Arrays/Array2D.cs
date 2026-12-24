@@ -6,11 +6,11 @@ namespace Mikita.Structs.Arrays;
 public sealed class Array2D<T>
 	(
 		T[] source,
-		ISize2D<int> size
+		Size2D<int> size
 	)
 	: IArray2D<T>
 	{
-		public ISize2D<int> Size
+		public Size2D<int> Size
 			=> size;
 
 		public T this[IIndex2D index]

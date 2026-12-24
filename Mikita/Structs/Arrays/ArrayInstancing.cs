@@ -8,7 +8,7 @@ public static class ArrayInstancing
 			{
 				public static Array2D<T?> NewOf<T>
 					(
-						ISize2D<int> size
+						Size2D<int> size
 					)
 					{
 						var source = new T?[size.X * size.Y];

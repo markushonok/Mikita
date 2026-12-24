@@ -3,22 +3,23 @@ using System.Numerics;
 
 namespace Mikita.Math.Sizes;
 
-public static class SizeConversion2D
+public static class Size2DConversion
 	{
-		extension<T>(ISize2D<T> size)
+		extension<T>(Size2D<T> size)
+			where T: struct
 			{
 				public Vector2D<T> AsVector
 					=> new(size.X, size.Y);
 			}
 
-		extension<T>(ISize2D<T> size)
-			where T: IFloatingPoint<T>
+		extension<T>(Size2D<T> size)
+			where T: struct, IFloatingPoint<T>
 			{
 				public Size2D<int> ToInt
 					=> Size.Of
 						(
-							x: T.ConvertToInteger<int>(size.X),
-							y: T.ConvertToInteger<int>(size.Y)
+							T.ConvertToInteger<int>(size.X),
+							T.ConvertToInteger<int>(size.Y)
 						);
 			}
 	}

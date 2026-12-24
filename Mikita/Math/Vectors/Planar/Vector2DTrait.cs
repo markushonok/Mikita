@@ -4,10 +4,10 @@ using System.Numerics;
 
 namespace Mikita.Math.Vectors.Planar;
 
-public static class VectorTrait2D
+public static class Vector2DTrait
 	{
 		extension<T>(IVector2D<T> vector)
-			where T: INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public Vector2D<T> Sign
 					=> Vector.PointingTo

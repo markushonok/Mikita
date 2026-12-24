@@ -3,17 +3,17 @@ using Mikita.Math.Sizes;
 
 namespace Mikita.Godot.Math.Sizes;
 
-public static class SizeConversion2D
+public static class Size2DConversion
 	{
 		public static Vector2 ToGodot
 			(
-				this ISize2D<float> size
+				this Size2D<float> size
 			)
 			=> new(size.X, size.Y);
 
 		public static Vector2I ToGodot
 			(
-				this ISize2D<int> size
+				this Size2D<int> size
 			)
 			=> new(size.X, size.Y);
 
