@@ -14,7 +14,7 @@ public static class PositionMotion
 			{
 				public void MoveWith
 					(
-						IVelocity3D<T> velocity,
+						Velocity3D<T> velocity,
 						TimeSpan duration
 					)
 					=> position.AsRef.MoveWith(velocity, duration);
@@ -25,7 +25,7 @@ public static class PositionMotion
 			{
 				public void MoveWith
 					(
-						IVelocity3D<T> velocity,
+						Velocity3D<T> velocity,
 						TimeSpan duration
 					)
 					=> position.Value += velocity * duration;

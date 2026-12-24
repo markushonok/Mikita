@@ -1,5 +1,4 @@
 using Mikita.Measurement.Motion.Speeds;
-using Mikita.Measurement.Motion.Velocities2D;
 using Mikita.Measurement.Positions;
 using System;
 using System.Numerics;
@@ -8,13 +7,16 @@ namespace Mikita.Measurement.Motion.Velocities3D;
 
 public static class Velocity3DArithmetic
 	{
-		extension<T>(IVelocity3D<T>)
-			where T: struct, INumber<T>, IRootFunctions<T>
+		extension<T>(Velocity3D<T>)
+			where T: struct, INumber<T>
 			{
+				/// <summary>
+				/// Adds two velocities component-wise.
+				/// </summary>
 				public static Velocity3D<T> operator +
 					(
-						IVelocity3D<T> augend,
-						IVelocity3D<T> addend
+						Velocity3D<T> augend,
+						Velocity3D<T> addend
 					)
 					=> new
 						(
@@ -23,10 +25,13 @@ public static class Velocity3DArithmetic
 							augend.Z + addend.Z
 						);
 
+				/// <summary>
+				/// Subtracts the second velocity from the first component-wise.
+				/// </summary>
 				public static Velocity3D<T> operator -
 					(
-						IVelocity3D<T> minuend,
-						IVelocity3D<T> subtrahend
+						Velocity3D<T> minuend,
+						Velocity3D<T> subtrahend
 					)
 					=> new
 						(
@@ -35,21 +40,28 @@ public static class Velocity3DArithmetic
 							minuend.Z - subtrahend.Z
 						);
 
-				public static IVelocity3D<T> operator *
+				/// <summary>
+				/// Scales every axis speed by the multiplier.
+				/// </summary>
+				public static Velocity3D<T> operator *
 					(
-						IVelocity3D<T> multiplicand,
+						Velocity3D<T> multiplicand,
 						T multiplier
 					)
-					=> Velocity.Of
+					=> Velocity.With
 						(
 							multiplicand.X * multiplier,
 							multiplicand.Y * multiplier,
 							multiplicand.Z * multiplier
 						);
 
+				/// <summary>
+				/// Converts a velocity over the specified duration into a
+				/// position.
+				/// </summary>
 				public static Position3D<T> operator *
 					(
-						IVelocity3D<T> velocity,
+						Velocity3D<T> velocity,
 						TimeSpan duration
 					)
 					=> Position.At
@@ -59,12 +71,15 @@ public static class Velocity3DArithmetic
 							velocity.Z * duration
 						);
 
-				public static IVelocity3D<T> operator /
+				/// <summary>
+				/// Divides every axis speed by the divisor.
+				/// </summary>
+				public static Velocity3D<T> operator /
 					(
-						IVelocity3D<T> dividend,
+						Velocity3D<T> dividend,
 						T divisor
 					)
-					=> Velocity.Of
+					=> Velocity.With
 						(
 							dividend.X / divisor,
 							dividend.Y / divisor,

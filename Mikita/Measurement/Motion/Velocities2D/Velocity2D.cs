@@ -12,5 +12,3 @@ public readonly record struct Velocity2D<T>
 		Speed<T> Y
 	)
 	where T: struct, INumber<T>;
-
-public static class Velocity2D;

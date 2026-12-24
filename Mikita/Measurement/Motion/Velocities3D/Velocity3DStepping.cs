@@ -1,5 +1,4 @@
 using Mikita.Measurement.Motion.Speeds;
-using Mikita.Measurement.Motion.Velocities2D;
 using Mikita.Structs.Referring;
 using System.Numerics;
 
@@ -7,30 +6,30 @@ namespace Mikita.Measurement.Motion.Velocities3D;
 
 public static class Velocity3DStepping
 	{
-		extension<T>(IRef<IVelocity3D<T>> reference)
+		extension<T>(IRef<Velocity3D<T>> reference)
 			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public void NormalStep
 					(
-						IVelocity3D<T> to,
+						Velocity3D<T> to,
 						Speed<T> by
 					)
 					=> reference.Value
 						= reference.Value.NormalSteppedTo(to, by);
 			}
 
-		extension<T>(IVelocity3D<T> from)
+		extension<T>(Velocity3D<T> from)
 			where T: struct, INumber<T>, IRootFunctions<T>
 			{
-				public IVelocity3D<T> NormalSteppedTo
+				public Velocity3D<T> NormalSteppedTo
 					(
-						IVelocity3D<T> to,
+						Velocity3D<T> to,
 						Speed<T> by
 					)
 					{
 						var local = to - from;
 						var length = local.Speed;
-						if (length.Equals(Speed<T>.Zero)) return to;
+						if (length.IsZero) return to;
 						var normal = local / length.MetersPerSecond;
 						return from.SteppedTo
 							(
@@ -41,10 +40,10 @@ public static class Velocity3DStepping
 
 				public Velocity3D<T> SteppedTo
 					(
-						IVelocity3D<T> to,
-						IVelocity3D<T> by
+						Velocity3D<T> to,
+						Velocity3D<T> by
 					)
-					=> Velocity.Of
+					=> Velocity.With
 						(
 							from.X.StepTo(to.X, by.X),
 							from.Y.StepTo(to.Y, by.Y),

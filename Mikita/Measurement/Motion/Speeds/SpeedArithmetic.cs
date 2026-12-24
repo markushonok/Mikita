@@ -1,6 +1,5 @@
 using Mikita.Math.Vectors.Spatial;
 using Mikita.Measurement.Lengths;
-using Mikita.Measurement.Motion.Velocities2D;
 using Mikita.Measurement.Motion.Velocities3D;
 using System;
 using System.Numerics;
@@ -39,7 +38,7 @@ public static class SpeedArithmetic
 						Speed<T> multiplicand,
 						Vector3D<T> multiplier
 					)
-					=> Velocity.Of
+					=> Velocity.With
 						(
 							multiplicand * multiplier.X,
 							multiplicand * multiplier.Y,

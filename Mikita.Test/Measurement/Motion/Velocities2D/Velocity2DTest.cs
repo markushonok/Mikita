@@ -1,3 +1,4 @@
+using Mikita.Measurement.Motion;
 using Mikita.Measurement.Motion.Speeds;
 using Mikita.Measurement.Motion.Velocities2D;
 
@@ -8,7 +9,7 @@ public static class Velocity2DTest
 		[Fact]
 		public static void ExposesSpeedsAlongBothAxes()
 			{
-				var velocity = Velocity2D.With
+				var velocity = Velocity.With
 					(
 						x: Speed.FromMetersPerSecond(1.0),
 						y: Speed.FromMetersPerSecond(2.0)

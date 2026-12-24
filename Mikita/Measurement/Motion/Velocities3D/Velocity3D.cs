@@ -3,18 +3,13 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Motion.Velocities3D;
 
-public sealed partial class Velocity3D<T>
+/// <summary>
+/// A three-dimensional velocity with a speed along each axis.
+/// </summary>
+public readonly record struct Velocity3D<T>
 	(
-		Speed<T> x,
-		Speed<T> y,
-		Speed<T> z
-	) 
-	: IVelocity3D<T>
-	where T: struct, INumber<T>
-	{
-		public Speed<T> X => x;
-
-		public Speed<T> Y => y;
-
-		public Speed<T> Z => z;
-	}
+		Speed<T> X,
+		Speed<T> Y,
+		Speed<T> Z
+	)
+	where T: struct, INumber<T>;
