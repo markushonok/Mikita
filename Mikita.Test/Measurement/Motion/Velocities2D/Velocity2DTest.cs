@@ -1,0 +1,29 @@
+using Mikita.Measurement.Motion.Speeds;
+using Mikita.Measurement.Motion.Velocities2D;
+
+namespace Mikita.Test.Measurement.Motion.Velocities2D;
+
+public static class Velocity2DTest
+	{
+		[Fact]
+		public static void ExposesSpeedsAlongBothAxes()
+			{
+				var velocity = Velocity2D.With
+					(
+						x: Speed.FromMetersPerSecond(1.0),
+						y: Speed.FromMetersPerSecond(2.0)
+					);
+
+				velocity.X.ShouldBe(Speed.FromMetersPerSecond(1.0));
+				velocity.Y.ShouldBe(Speed.FromMetersPerSecond(2.0));
+			}
+
+		[Fact]
+		public static void ZeroHasZeroSpeedOnBothAxes()
+			{
+				Velocity2D<double>.Zero.X.IsZero.ShouldBeTrue();
+				Velocity2D<double>.Zero.Y.IsZero.ShouldBeTrue();
+				Velocity2D<double>.Zero.IsZero.ShouldBeTrue();
+				Velocity2D<double>.Zero.IsNotZero.ShouldBeFalse();
+			}
+	}
