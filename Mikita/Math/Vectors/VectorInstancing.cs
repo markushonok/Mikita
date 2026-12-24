@@ -28,6 +28,7 @@ public static class VectorInstancing
 					=> new(x, y);
 
 				public static Vector3D<T> PointingTo<T>(T x, T y, T z)
+					where T: struct
 					=> new(x, y, z);
 
 				public static Vector3D<T> WithAxes<T>

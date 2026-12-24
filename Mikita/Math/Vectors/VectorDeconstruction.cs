@@ -7,12 +7,12 @@ public static class VectorDeconstruction
 	{
 		public static void Deconstruct<T>
 			(
-				this IVector3D<T> vector,
+				this Vector3D<T> vector,
 				out T x,
 				out T y,
 				out T z
 			)
-			where T : INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>
 			{
 				x = vector.X;
 				y = vector.Y;

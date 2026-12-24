@@ -5,13 +5,20 @@ namespace Mikita.Math.Aabbs;
 
 public static class AabbCovering
 	{
-		extension<T>(IAabb3D<T> outer) where T : INumber<T>, IRootFunctions<T>
+		extension<T>(IAabb3D<T> outer)
+			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public bool NotCovers
 					(
 						IAabb3D<T> inner
 					)
 					=> !outer.Covers(inner);
+
+				public bool NotCovers
+					(
+						Vector3D<T> point
+					)
+					=> !outer.Covers(point);
 
 				public bool Covers
 					(
@@ -31,15 +38,9 @@ public static class AabbCovering
 						return isAInside && isBInside;
 					}
 
-				public bool NotCovers
-					(
-						IVector3D<T> point
-					)
-					=> !outer.Covers(point);
-
 				public bool Covers
 					(
-						IVector3D<T> point
+						Vector3D<T> point
 					)
 					{
 						var isGreaterThanA
@@ -64,7 +65,7 @@ public static class AabbCovering
 							}
 					}
 
-				public IVector3D<T> Size
+				public Vector3D<T> Size
 					=> outer.Max - outer.Min;
 			}
 

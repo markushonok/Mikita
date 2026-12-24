@@ -5,8 +5,8 @@ namespace Mikita.Math.Aabbs;
 
 public sealed record Aabb3D<T>
 	(
-		IVector3D<T> Min,
-		IVector3D<T> Max
+		Vector3D<T> Min,
+		Vector3D<T> Max
 	)
 	: IAabb3D<T>
-	where T: INumber<T>, IRootFunctions<T>;
+	where T: struct, INumber<T>, IRootFunctions<T>;

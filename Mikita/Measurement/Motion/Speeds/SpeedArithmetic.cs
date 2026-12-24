@@ -37,7 +37,7 @@ public static class SpeedArithmetic
 				public static Velocity3D<T> operator *
 					(
 						ISpeed<T> multiplicand,
-						IVector3D<T> multiplier
+						Vector3D<T> multiplier
 					)
 					=> Velocity.Of
 						(

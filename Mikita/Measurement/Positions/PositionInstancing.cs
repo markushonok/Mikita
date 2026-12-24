@@ -27,7 +27,7 @@ public static class PositionInstancing
 
 				public static Position3D<T> InMetersPointedBy<T>
 					(
-						IVector3D<T> vector
+						Vector3D<T> vector
 					)
 					where T: struct, INumber<T>, IRootFunctions<T>
 					=> new

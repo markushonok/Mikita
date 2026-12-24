@@ -1,6 +1,7 @@
 using Mikita.Math.Vectors;
 using System;
 using System.Numerics;
+using Vector = Mikita.Math.Vectors.Vector;
 
 namespace Mikita.Math.Aabbs;
 
@@ -18,22 +19,24 @@ public static class AabbDivision
 					{
 						var center = aabb.Center();
 
-						var a = ValueVector.PointingTo
+						var a = Vector.PointingTo
 							(
 								x == 0 ? aabb.Min.X : center.X,
 								y == 0 ? aabb.Min.Y : center.Y,
 								z == 0 ? aabb.Min.Z : center.Z
 							);
 
-						var b = ValueVector.PointingTo
+						var b = Vector.PointingTo
 							(
 								x == 0 ? center.X : aabb.Max.X,
 								y == 0 ? center.Y : aabb.Max.Y,
 								z == 0 ? center.Z : aabb.Max.Z
 							);
-						return Aabb.With(a, b);
+						return new ValueAabb3D<T>(a, b);
 					}
-				throw new IndexOutOfRangeException(
-					$"Index must be 0 or 1. Received: ({x}; {y}; {z})");
+				throw new IndexOutOfRangeException
+					(
+						$"Index must be 0 or 1. Received: ({x}; {y}; {z})"
+					);
 			}
 	}

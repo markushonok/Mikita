@@ -1,18 +1,14 @@
 namespace Mikita.Math.Vectors.Spatial;
 
-public sealed partial class Vector3D<T>
+/// <summary>
+/// A three-dimensional vector with numeric components.
+/// </summary>
+public readonly record struct Vector3D<T>
 	(
-		T x,
-		T y,
-		T z
-	) 
-	: IVector3D<T>
-	{
-		public T X => x;
-
-		public T Y => y;
-
-		public T Z => z;
-	}
+		T X,
+		T Y,
+		T Z
+	)
+	where T: struct;
 
 public static class Vector3D;

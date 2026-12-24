@@ -8,7 +8,7 @@ namespace Mikita.Measurement.Rotations.EulerAngles;
 
 public static class VectorConversion
 	{
-		public static IVector3D<T> ToRadianVector<T>
+		public static Vector3D<T> ToRadianVector<T>
 			(
 				this EulerAngle<T> rotation
 			)
@@ -26,7 +26,7 @@ public static class VectorConversion
 
 		public static EulerAngle<T> ToRotationInRadians<T>
 			(
-				this IVector3D<T> vector
+				this Vector3D<T> vector
 			)
 			where T:
 				struct,

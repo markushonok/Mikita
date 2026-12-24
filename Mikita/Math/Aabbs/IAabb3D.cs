@@ -3,10 +3,10 @@ using System.Numerics;
 
 namespace Mikita.Math.Aabbs;
 
-public interface IAabb3D<out T>
-	where T: INumber<T>, IRootFunctions<T>
+public interface IAabb3D<T>
+	where T: struct, INumber<T>, IRootFunctions<T>
 	{
-		IVector3D<T> Min { get; }
+		Vector3D<T> Min { get; }
 
-		IVector3D<T> Max { get; }
+		Vector3D<T> Max { get; }
 	}
