@@ -12,7 +12,7 @@
 
 The server sends a one-byte temperature reading as soon as a client connects. The client routes the packet and prints the reading. Both use the same protocol library and run on the loopback interface.
 
-From a Mikita source checkout, create the shared library with `dotnet new classlib -n SensorProtocol -f net10.0`. Add Mikita.Network with `dotnet add SensorProtocol/SensorProtocol.csproj reference Mikita.Network/Mikita.Network.csproj`. Create two console apps with `dotnet new console -n SensorClient -f net10.0` and `dotnet new console -n SensorServer -f net10.0`. In each app, run `dotnet add reference ../SensorProtocol/SensorProtocol.csproj`.
+From a Mikita source checkout, create the shared library with `dotnet new classlib -n SensorProtocol -f net11.0`. Add Mikita.Network with `dotnet add SensorProtocol/SensorProtocol.csproj reference Mikita.Network/Mikita.Network.csproj`. Create two console apps with `dotnet new console -n SensorClient -f net11.0` and `dotnet new console -n SensorServer -f net11.0`. In each app, run `dotnet add reference ../SensorProtocol/SensorProtocol.csproj`.
 
 ### 1. Shared library: `SensorProtocol/Class1.cs`
 

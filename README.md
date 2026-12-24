@@ -23,7 +23,7 @@ Mikita brings together reusable types for observing changes, coordinating work, 
 
 ## Get started
 
-Add the core package to a .NET 10 project:
+Add the core package to a .NET 11 project:
 
 ```bash
 dotnet add package Mikita --prerelease
@@ -33,7 +33,7 @@ For a runnable networking example, follow the [Mikita.Network quickstart](Mikita
 
 ## Build from source
 
-Use the .NET 10 SDK. Clone with submodules to get the shared code style and engineering documentation.
+Use the .NET 11 SDK. Clone with submodules to get the shared code style and engineering documentation.
 
 ```bash
 git clone --recurse-submodules https://github.com/markushonok/Mikita.git
