@@ -17,7 +17,7 @@ public static class Vector2DTrait
 						);
 
 				public Point2D<T> Point
-				=> new(vector.X, vector.Y);
+				=> Point2D.With(vector.X, vector.Y);
 
 				public Vector2D<T> Normal
 					=> vector / vector.Length;

@@ -1,8 +1,13 @@
 namespace Mikita.Math.Points;
 
-public sealed record Point2D<T>
+/// <summary>
+/// A point with two numeric coordinates.
+/// </summary>
+public readonly record struct Point2D<T>
 	(
 		T X,
 		T Y
 	)
-	: IPoint2D<T>;
+	where T: struct;
+
+public static class Point2D;

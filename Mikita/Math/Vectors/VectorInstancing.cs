@@ -45,7 +45,7 @@ public static class VectorInstancing
 
 				public static Vector2D<T> To<T>
 					(
-						IPoint2D<T> point
+						Point2D<T> point
 					)
 					where T: struct
 					=> new(point.X, point.Y);
