@@ -3,10 +3,9 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Sizes;
 
-public sealed partial record Size2D<T>
+public readonly record struct Size2D<T>
 	(
-		ILength<T> Width,
-		ILength<T> Height
+		Length<T> Width,
+		Length<T> Height
 	)
-	: ISize2D<T>
-	where T : INumber<T>;
+	where T: struct, INumber<T>;

@@ -7,10 +7,10 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Motion.Speeds;
 
-public static class SpeedArithmetics
+public static class SpeedArithmetic
 	{
 		extension<T>(ISpeed<T>)
-			where T: INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public static ISpeed<T> operator +
 					(
@@ -57,17 +57,6 @@ public static class SpeedArithmetics
 							* multiplier
 						);
 
-				public static ISpeed<T> operator /
-					(
-						ISpeed<T> dividend,
-						T divisor
-					)
-					=> Speed.OfMetersPerSecond
-						(
-							dividend.MetersPerSecond
-							/ divisor
-						);
-
 				public static Length<T> operator *
 					(
 						ISpeed<T> speed,
@@ -77,6 +66,17 @@ public static class SpeedArithmetics
 						(
 							speed.MetersPerSecond
 							* T.CreateChecked(time.TotalSeconds)
+						);
+
+				public static ISpeed<T> operator /
+					(
+						ISpeed<T> dividend,
+						T divisor
+					)
+					=> Speed.OfMetersPerSecond
+						(
+							dividend.MetersPerSecond
+							/ divisor
 						);
 			}
 	}

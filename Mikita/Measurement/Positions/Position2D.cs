@@ -3,10 +3,9 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Positions;
 
-public record struct Position2D<T>
+public readonly record struct Position2D<T>
 	(
-		ILength<T> X, 
-		ILength<T> Y
-	) 
-	: IPosition2D<T>
-	where T : INumber<T>;
+		Length<T> X,
+		Length<T> Y
+	)
+	where T: struct, INumber<T>;

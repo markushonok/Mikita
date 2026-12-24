@@ -13,9 +13,9 @@ public static class VectorInstancing
 			{
 				public static Vector3D<T> PointingTo<T>
 					(
-						IPosition3D<T> position
+						Position3D<T> position
 					)
-					where T: INumber<T>, IRootFunctions<T>
+					where T: struct, INumber<T>, IRootFunctions<T>
 					=> Vector.PointingTo
 						(
 							position.X.Meters,
@@ -23,11 +23,17 @@ public static class VectorInstancing
 							position.Z.Meters
 						);
 
+				public static Vector2D<T> PointingTo<T>(T x, T y)
+					=> new(x, y);
+
+				public static Vector3D<T> PointingTo<T>(T x, T y, T z)
+					=> new(x, y, z);
+
 				public static Vector3D<T> WithAxes<T>
 					(
-						ISize3D<T> size
+						Size3D<T> size
 					)
-					where T: INumber<T>, IRootFunctions<T>
+					where T: struct, INumber<T>, IRootFunctions<T>
 					=> Vector.PointingTo
 						(
 							x: size.Width.Meters,
@@ -40,20 +46,5 @@ public static class VectorInstancing
 						IPoint2D<T> point
 					)
 					=> new(point.X, point.Y);
-
-				public static Vector2D<T> PointingTo<T>
-					(
-						T x,
-						T y
-					)
-					=> new(x, y);
-
-				public static Vector3D<T> PointingTo<T>
-					(
-						T x,
-						T y,
-						T z
-					)
-					=> new(x, y, z);
 			}
 	}

@@ -3,11 +3,10 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Sizes;
 
-public sealed record Size3D<T>
+public readonly record struct Size3D<T>
 	(
-		ILength<T> Width,
-		ILength<T> Height,
-		ILength<T> Depth
+		Length<T> Width,
+		Length<T> Height,
+		Length<T> Depth
 	)
-	: ISize3D<T>
-	where T : INumber<T>;
+	where T: struct, INumber<T>;

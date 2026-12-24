@@ -4,13 +4,13 @@ using Vector3 = Godot.Vector3;
 
 namespace Mikita.Godot.Measurement.Positions;
 
-public static class PositionConversion3D
+public static class Position3DConversion
 	{
 		public static Vector3 ToGodot<T>
 			(
-				this IPosition3D<T> position
+				this Position3D<T> position
 			)
-			where T: INumber<T>
+			where T: struct, INumber<T>
 			=> new
 				(
 					float.CreateChecked(position.X.Meters),

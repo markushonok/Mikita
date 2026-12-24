@@ -6,10 +6,10 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Motion.Velocities3D;
 
-public static class VelocityArithmetic3D
+public static class Velocity3DArithmetic
 	{
 		extension<T>(IVelocity3D<T>)
-			where T: INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public static Velocity3D<T> operator +
 					(
