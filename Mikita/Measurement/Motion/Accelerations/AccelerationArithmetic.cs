@@ -7,14 +7,14 @@ namespace Mikita.Measurement.Motion.Accelerations;
 public static class AccelerationArithmetic
 	{
 		extension<T>(IAcceleration<T>)
-			where T: INumber<T>
+			where T: struct, INumber<T>
 			{
 				public static Speed<T> operator *
 					(
 						IAcceleration<T> multiplicand,
 						TimeSpan multiplier
 					)
-					=> Speed.OfMetersPerSecond
+					=> Speed.FromMetersPerSecond
 						(
 							multiplicand.MetersPerSecond2
 								* T.CreateChecked(multiplier.TotalSeconds)

@@ -11,10 +11,10 @@ public static partial class Velocity
 			(
 				IVelocity3D<T> velocity
 			)
-			where T: INumber<T>, IRootFunctions<T>
+			where T: struct, INumber<T>, IRootFunctions<T>
 			{
 				public Speed<T> Speed
-					=> SpeedClass.OfMetersPerSecond
+					=> SpeedClass.FromMetersPerSecond
 						(
 							T.Sqrt
 								(

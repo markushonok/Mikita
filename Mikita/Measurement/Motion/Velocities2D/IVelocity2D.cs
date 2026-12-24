@@ -1,10 +1,12 @@
 using Mikita.Measurement.Motion.Speeds;
+using System.Numerics;
 
 namespace Mikita.Measurement.Motion.Velocities2D;
 
-public interface IVelocity2D<out T>
+public interface IVelocity2D<T>
+	where T: struct, INumber<T>
 	{
-		ISpeed<T> X { get; }
-		
-		ISpeed<T> Y { get; }
+		Speed<T> X { get; }
+
+		Speed<T> Y { get; }
 	}

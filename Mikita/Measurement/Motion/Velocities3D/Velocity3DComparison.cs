@@ -3,10 +3,10 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Motion.Velocities3D;
 
-public static class VelocityComparison3D
+public static class Velocity3DComparison
 	{
 		extension<T>(IVelocity3D<T> velocity)
-			where T: INumber<T>
+			where T: struct, INumber<T>
 			{
 				public bool IsNotZero
 					=> velocity != Velocity3D<T>.Zero;
@@ -16,6 +16,7 @@ public static class VelocityComparison3D
 			}
 
 		extension<T>(IVelocity3D<T>)
+			where T: struct, INumber<T>
 			{
 				public static bool operator ==
 					(

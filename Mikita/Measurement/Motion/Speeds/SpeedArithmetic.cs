@@ -9,26 +9,26 @@ namespace Mikita.Measurement.Motion.Speeds;
 
 public static class SpeedArithmetic
 	{
-		extension<T>(ISpeed<T>)
-			where T: struct, INumber<T>, IRootFunctions<T>
+		extension<T>(Speed<T>)
+			where T: struct, INumber<T>
 			{
-				public static ISpeed<T> operator +
+				public static Speed<T> operator +
 					(
-						ISpeed<T> augend,
-						ISpeed<T> addend
+						Speed<T> augend,
+						Speed<T> addend
 					)
-					=> Speed.OfMetersPerSecond
+					=> Speed.FromMetersPerSecond
 						(
 							augend.MetersPerSecond
 							+ addend.MetersPerSecond
 						);
 
-				public static ISpeed<T> operator -
+				public static Speed<T> operator -
 					(
-						ISpeed<T> minuend,
-						ISpeed<T> subtrahend
+						Speed<T> minuend,
+						Speed<T> subtrahend
 					)
-					=> Speed.OfMetersPerSecond
+					=> Speed.FromMetersPerSecond
 						(
 							minuend.MetersPerSecond
 							- subtrahend.MetersPerSecond
@@ -36,22 +36,22 @@ public static class SpeedArithmetic
 
 				public static Velocity3D<T> operator *
 					(
-						ISpeed<T> multiplicand,
+						Speed<T> multiplicand,
 						Vector3D<T> multiplier
 					)
 					=> Velocity.Of
 						(
-							x: multiplicand * multiplier.X,
-							y: multiplicand * multiplier.Y,
-							z: multiplicand * multiplier.Z
+							multiplicand * multiplier.X,
+							multiplicand * multiplier.Y,
+							multiplicand * multiplier.Z
 						);
 
-				public static ISpeed<T> operator *
+				public static Speed<T> operator *
 					(
-						ISpeed<T> multiplicand,
+						Speed<T> multiplicand,
 						T multiplier
 					)
-					=> Speed.OfMetersPerSecond
+					=> Speed.FromMetersPerSecond
 						(
 							multiplicand.MetersPerSecond
 							* multiplier
@@ -59,7 +59,7 @@ public static class SpeedArithmetic
 
 				public static Length<T> operator *
 					(
-						ISpeed<T> speed,
+						Speed<T> speed,
 						TimeSpan time
 					)
 					=> Length.FromMeters
@@ -68,12 +68,12 @@ public static class SpeedArithmetic
 							* T.CreateChecked(time.TotalSeconds)
 						);
 
-				public static ISpeed<T> operator /
+				public static Speed<T> operator /
 					(
-						ISpeed<T> dividend,
+						Speed<T> dividend,
 						T divisor
 					)
-					=> Speed.OfMetersPerSecond
+					=> Speed.FromMetersPerSecond
 						(
 							dividend.MetersPerSecond
 							/ divisor

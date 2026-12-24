@@ -5,15 +5,15 @@ namespace Mikita.Measurement.Motion.Speeds;
 
 public static class SpeedStepping
 	{
-		extension<T>(ISpeed<T> from)
-			where T: INumber<T>, IRootFunctions<T>
+		extension<T>(Speed<T> from)
+			where T: struct, INumber<T>
 			{
 				public Speed<T> StepTo
 					(
-						ISpeed<T> to,
-						ISpeed<T> by
+						Speed<T> to,
+						Speed<T> by
 					)
-					=> Speed.OfMetersPerSecond
+					=> Speed.FromMetersPerSecond
 						(
 							from.MetersPerSecond.Stepped
 								(

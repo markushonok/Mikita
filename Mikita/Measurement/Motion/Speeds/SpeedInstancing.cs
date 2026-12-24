@@ -5,19 +5,19 @@ namespace Mikita.Measurement.Motion.Speeds;
 public static class SpeedInstancing
 	{
 		extension<T>(Speed<T>)
-			where T: INumber<T>
+			where T: struct, INumber<T>
 			{
 				public static Speed<T> Zero
-					=> Speed.OfMetersPerSecond(T.Zero);
+					=> Speed.FromMetersPerSecond(T.Zero);
 			}
 
 		extension(Speed)
 			{
-				public static Speed<T> OfMetersPerSecond<T>
+				public static Speed<T> FromMetersPerSecond<T>
 					(
 						T number
 					)
-					where T: INumber<T>
+					where T: struct, INumber<T>
 					=> new
 						(
 							MetersPerSecond: number
