@@ -7,24 +7,27 @@ public static class ColorTest
 		[Fact]
 		public static void TransparentHasZeroChannels()
 			{
+				var zeroByte = (byte) 0;
+				var zeroUInt = 0u;
+
 				Color<byte>.Transparent.ShouldBe
 					(
-						new Color<byte>
+						Color.With
 							(
-								Red: 0,
-								Green: 0,
-								Blue: 0,
-								Alpha: 0
+								red: zeroByte,
+								green: zeroByte,
+								blue: zeroByte,
+								alpha: zeroByte
 							)
 					);
 				Color<uint>.Transparent.ShouldBe
 					(
-						new Color<uint>
+						Color.With
 							(
-								Red: 0,
-								Green: 0,
-								Blue: 0,
-								Alpha: 0
+								red: zeroUInt,
+								green: zeroUInt,
+								blue: zeroUInt,
+								alpha: zeroUInt
 							)
 					);
 			}
@@ -32,12 +35,12 @@ public static class ColorTest
 		[Fact]
 		public static void ColorExposesItsChannelValues()
 			{
-				var color = new Color<uint>
+				var color = Color.With
 					(
-						Red: 10,
-						Green: 20,
-						Blue: 30,
-						Alpha: 40
+						red: 10u,
+						green: 20u,
+						blue: 30u,
+						alpha: 40u
 					);
 				color.Red.ShouldBe(10u);
 				color.Green.ShouldBe(20u);

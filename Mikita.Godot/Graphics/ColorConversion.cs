@@ -9,9 +9,9 @@ public static class ColorConversion
 	{
 		public static GodotColor ToGodot<T>
 			(
-				IColor<T> color
+				Color<T> color
 			)
-			where T: IUnsignedNumber<T>, IMinMaxValue<T>
+			where T: struct, INumber<T>, IUnsignedNumber<T>, IMinMaxValue<T>
 			{
 				var maximum = double.CreateChecked(T.MaxValue);
 				return new
