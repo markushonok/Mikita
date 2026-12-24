@@ -2,32 +2,44 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Angles;
 
+/// <summary>
+/// Creates angles from numeric readings in common angular units.
+/// </summary>
 public static class AngleInstancing
 	{
-		extension<T>(Angle<T>)
-			where T: INumber<T>, IFloatingPointConstants<T>
-			{
-				public static Angle<T> Zero
-					=> AngleInstancing<T>.Zero;
-			}
-
 		extension<T>(Angle)
-			where T: INumber<T>, IFloatingPointConstants<T>
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
-				public static Angle<T> Radians(T number)
+				/// <summary>
+				/// Stores the numeric reading as an angle in radians.
+				/// </summary>
+				public static Angle<T> FromRadians
+					(
+						T number
+					)
 					=> new(number);
 
-				public static Angle<T> Degrees(T number)
-					=> new(InRadians: number * (T.Pi / T.CreateChecked(180)));
+				/// <summary>
+				/// Converts a degree reading to radians.
+				/// </summary>
+				public static Angle<T> FromDegrees(T number)
+					=> new(number * (T.Pi / T.CreateChecked(180)));
 
-				public static Angle<T> Turns(T number)
-					=> new(InRadians: number * T.CreateChecked(2) * T.Pi);
+				/// <summary>
+				/// Converts a turn reading to radians, where one turn equals
+				/// 2π radians.
+				/// </summary>
+				public static Angle<T> FromTurns(T number)
+					=> new(number * T.CreateChecked(2) * T.Pi);
 			}
-	}
 
-file static class AngleInstancing<T>
-	where T: INumber<T>, IFloatingPointConstants<T>
-	{
-		public static Angle<T> Zero { get; }
-			= Angle.Radians(T.Zero);
+		extension<T>(Angle<T>)
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
+			{
+				/// <summary>
+				/// An angle whose radian reading is zero.
+				/// </summary>
+				public static Angle<T> Zero
+					=> new(T.Zero);
+			}
 	}

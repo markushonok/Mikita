@@ -5,8 +5,8 @@ namespace Mikita.Measurement.Rotations.EulerAngles;
 
 public static class EulerAngleComparison
 	{
-		extension<T>(IEulerAngle<T> eulerAngle)
-			where T: INumber<T>, IFloatingPointConstants<T>
+		extension<T>(EulerAngle<T> eulerAngle)
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
 				public bool IsNotZero
 					=> !eulerAngle.IsZero;

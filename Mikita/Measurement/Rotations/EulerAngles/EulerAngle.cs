@@ -3,14 +3,10 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Rotations.EulerAngles;
 
-public partial record EulerAngle<T>
+public readonly record struct EulerAngle<T>
 	(
-		IAngle<T> X,
-		IAngle<T> Y,
-		IAngle<T> Z
+		Angle<T> X,
+		Angle<T> Y,
+		Angle<T> Z
 	)
-	: IEulerAngle<T>
-
-	where T:
-		INumber<T>,
-		IFloatingPointConstants<T>;
+	where T: struct, INumber<T>, IFloatingPointConstants<T>;

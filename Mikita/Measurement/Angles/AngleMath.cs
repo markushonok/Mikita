@@ -2,73 +2,111 @@ using System.Numerics;
 
 namespace Mikita.Measurement.Angles;
 
+/// <summary>
+/// Provides arithmetic operations on the radian readings of angles.
+/// </summary>
+/// <remarks>
+/// Operations apply numeric arithmetic directly to the radian readings.
+/// Dividing one angle by another yields their dimensionless ratio.
+/// </remarks>
 public static class AngleMath
 	{
 		extension<T>(Angle)
-			where T:
-				INumber<T>,
-				IFloatingPointConstants<T>
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
-				public static IAngle<T> Min
+				/// <summary>
+				/// Returns the angle with the lower radian reading.
+				/// </summary>
+				public static Angle<T> Min
 					(
-						IAngle<T> left,
-						IAngle<T> right
+						Angle<T> left,
+						Angle<T> right
 					)
 					=> left < right ? left : right;
 
-				public static IAngle<T> Max
+				/// <summary>
+				/// Returns the angle with the higher radian reading.
+				/// </summary>
+				public static Angle<T> Max
 					(
-						IAngle<T> left,
-						IAngle<T> right
+						Angle<T> left,
+						Angle<T> right
 					)
-					=> left < right ? left : right;
+					=> left > right ? left : right;
 			}
 
-		extension<T>(IAngle<T>)
-			where T:
-				INumber<T>,
-				IFloatingPointConstants<T>
+		extension<T>(Angle<T>)
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
+				/// <summary>
+				/// Adds two radian readings.
+				/// </summary>
 				public static Angle<T> operator +
 					(
-						IAngle<T> augend,
-						IAngle<T> addend
+						Angle<T> augend,
+						Angle<T> addend
 					)
-					=> Angle.Radians(augend.InRadians + addend.InRadians);
+					=> Angle.FromRadians(augend.InRadians + addend.InRadians);
 
+				/// <summary>
+				/// Subtracts the second radian reading from the first.
+				/// </summary>
 				public static Angle<T> operator -
 					(
-						IAngle<T> minuend,
-						IAngle<T> subtrahend
+						Angle<T> minuend,
+						Angle<T> subtrahend
 					)
-					=> Angle.Radians(minuend.InRadians - subtrahend.InRadians);
+					=> Angle.FromRadians(minuend.InRadians - subtrahend.InRadians);
 
+				/// <summary>
+				/// Reverses the sign of the radian reading.
+				/// </summary>
+				public static Angle<T> operator -
+					(
+						Angle<T> angle
+					)
+					=> Angle.FromRadians(-angle.InRadians);
+
+				/// <summary>
+				/// Scales the radian reading by the multiplier.
+				/// </summary>
 				public static Angle<T> operator *
 					(
-						IAngle<T> multiplicand,
+						Angle<T> multiplicand,
 						T multiplier
 					)
-					=> Angle.Radians(multiplicand.InRadians * multiplier);
+					=> Angle.FromRadians(multiplicand.InRadians * multiplier);
 
-				public static Angle<T> operator *
-					(
-						IAngle<T> multiplicand,
-						IAngle<T> multiplier
-					)
-					=> Angle.Radians(multiplicand.InRadians * multiplier.InRadians);
-
+				/// <summary>
+				/// Scales the radian reading by the divisor.
+				/// </summary>
 				public static Angle<T> operator /
 					(
-						IAngle<T> dividend,
+						Angle<T> dividend,
 						T divisor
 					)
-					=> Angle.Radians(dividend.InRadians / divisor);
+					=> Angle.FromRadians(dividend.InRadians / divisor);
 
-				public static Angle<T> operator /
+				/// <summary>
+				/// Divides the first radian reading by the second, yielding a
+				/// dimensionless ratio.
+				/// </summary>
+				public static T operator /
 					(
-						IAngle<T> dividend,
-						IAngle<T> divisor
+						Angle<T> dividend,
+						Angle<T> divisor
 					)
-					=> Angle.Radians(dividend.InRadians / divisor.InRadians);
+					=> dividend.InRadians / divisor.InRadians;
+			}
+
+		extension<T>(Angle<T> angle)
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
+			{
+				/// <summary>
+				/// Returns the angle with the absolute value of its radian
+				/// reading.
+				/// </summary>
+				public Angle<T> Abs
+					=> Angle.FromRadians(T.Abs(angle.InRadians));
 			}
 	}

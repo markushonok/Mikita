@@ -8,25 +8,27 @@ public static class AngleStepping
 	{
 		public static void StepTo<T>
 			(
-				this IRef<IAngle<T>> from,
-				IAngle<T> to,
-				IAngle<T> by
+				this IRef<Angle<T>> from,
+				Angle<T> to,
+				Angle<T> by
 			)
-			where T: INumber<T>, IFloatingPointConstants<T>
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			=> from.Value = from.Value.SteppedTo(to, by);
 
-		public static IAngle<T> SteppedTo<T>
+		public static Angle<T> SteppedTo<T>
 			(
-				this IAngle<T> from,
-				IAngle<T> to,
-				IAngle<T> by
+				this Angle<T> from,
+				Angle<T> to,
+				Angle<T> by
 			)
-			where T: INumber<T>, IFloatingPointConstants<T>
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
-				var number = from.InRadians.Stepped(
-					to.InRadians,
-					by.InRadians);
+				var number = from.InRadians.Stepped
+					(
+						to.InRadians,
+						by.InRadians
+					);
 
-				return Angle.Radians(number);
+				return Angle.FromRadians(number);
 			}
 	}

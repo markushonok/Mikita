@@ -9,25 +9,27 @@ public static class EulerAngleStepping
 	{
 		public static void NormalStepTo<T>
 			(
-				this IRef<IEulerAngle<T>> current,
-				IEulerAngle<T> target,
-				IAngle<T> by
+				this IRef<EulerAngle<T>> current,
+				EulerAngle<T> target,
+				Angle<T> by
 			)
 			where T:
 				struct,
 				INumber<T>,
+				IFloatingPointConstants<T>,
 				IRootFunctions<T>
 			=> current.Value = current.Value.NormalSteppedTo(target, by);
 
-		public static IEulerAngle<T> NormalSteppedTo<T>
+		public static EulerAngle<T> NormalSteppedTo<T>
 			(
-				this IEulerAngle<T> from,
-				IEulerAngle<T> to,
-				IAngle<T> by
+				this EulerAngle<T> from,
+				EulerAngle<T> to,
+				Angle<T> by
 			)
 			where T:
 				struct,
 				INumber<T>,
+				IFloatingPointConstants<T>,
 				IRootFunctions<T>
 			{
 				var local = to - from;
@@ -37,22 +39,17 @@ public static class EulerAngleStepping
 				return from.SteppedTo(to, normal * by.InRadians);
 			}
 
-
 		public static EulerAngle<T> SteppedTo<T>
 			(
-				this IEulerAngle<T> from,
-				IEulerAngle<T> to,
-				IEulerAngle<T> by
+				this EulerAngle<T> from,
+				EulerAngle<T> to,
+				EulerAngle<T> by
 			)
-			where T:
-				INumber<T>,
-				IFloatingPointConstants<T>
-			{
-				return Rotation.Of
-					(
-						from.X.SteppedTo(to.X, by.X),
-						from.Y.SteppedTo(to.Y, by.Y),
-						from.Z.SteppedTo(to.Z, by.Z)
-					);
-			}
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
+			=> Rotation.Of
+				(
+					from.X.SteppedTo(to.X, by.X),
+					from.Y.SteppedTo(to.Y, by.Y),
+					from.Z.SteppedTo(to.Z, by.Z)
+				);
 	}

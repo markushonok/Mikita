@@ -6,21 +6,14 @@ namespace Mikita.Measurement.Rotations.EulerAngles;
 public static class EulerAngleInstancing
 	{
 		extension<T>(EulerAngle<T>)
-			where T: INumber<T>, IFloatingPointConstants<T>
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
 				public static EulerAngle<T> Zero
-					=> EulerAngleInstancing<T>.Zero;
+					=> new
+						(
+							X: Angle<T>.Zero,
+							Y: Angle<T>.Zero,
+							Z: Angle<T>.Zero
+						);
 			}
-	}
-
-file static class EulerAngleInstancing<T>
-	where T: INumber<T>, IFloatingPointConstants<T>
-	{
-		public static EulerAngle<T> Zero { get; }
-			= new
-				(
-					Angle<T>.Zero,
-					Angle<T>.Zero,
-					Angle<T>.Zero
-				);
 	}

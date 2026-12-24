@@ -5,13 +5,13 @@ namespace Mikita.Measurement.Rotations.EulerAngles;
 
 public static class EulerAngleMath
 	{
-		extension<T>(IEulerAngle<T>)
-			where T: INumber<T>, IFloatingPointConstants<T>
+		extension<T>(EulerAngle<T>)
+			where T: struct, INumber<T>, IFloatingPointConstants<T>
 			{
-				public static IEulerAngle<T> operator +
+				public static EulerAngle<T> operator +
 					(
-						IEulerAngle<T> augend,
-						IEulerAngle<T> addend
+						EulerAngle<T> augend,
+						EulerAngle<T> addend
 					)
 					=> Rotation.Of
 						(
@@ -20,10 +20,10 @@ public static class EulerAngleMath
 							augend.Z + addend.Z
 						);
 
-				public static IEulerAngle<T> operator -
+				public static EulerAngle<T> operator -
 					(
-						IEulerAngle<T> minuend,
-						IEulerAngle<T> subtrahend
+						EulerAngle<T> minuend,
+						EulerAngle<T> subtrahend
 					)
 					=> Rotation.Of
 						(
@@ -32,9 +32,9 @@ public static class EulerAngleMath
 							minuend.Z - subtrahend.Z
 						);
 
-				public static IEulerAngle<T> operator *
+				public static EulerAngle<T> operator *
 					(
-						IEulerAngle<T> multiplicand,
+						EulerAngle<T> multiplicand,
 						T multiplier
 					)
 					=> Rotation.Of
@@ -44,21 +44,33 @@ public static class EulerAngleMath
 							multiplicand.Z * multiplier
 						);
 
-				public static IEulerAngle<T> operator *
+				public static EulerAngle<T> operator *
 					(
-						IEulerAngle<T> multiplicand,
-						IEulerAngle<T> multiplier
+						EulerAngle<T> multiplicand,
+						EulerAngle<T> multiplier
 					)
 					=> Rotation.Of
 						(
-							multiplicand.X * multiplier.X,
-							multiplicand.Y * multiplier.Y,
-							multiplicand.Z * multiplier.Z
+							Angle.FromRadians
+								(
+									multiplicand.X.InRadians
+										* multiplier.X.InRadians
+								),
+							Angle.FromRadians
+								(
+									multiplicand.Y.InRadians
+										* multiplier.Y.InRadians
+								),
+							Angle.FromRadians
+								(
+									multiplicand.Z.InRadians
+										* multiplier.Z.InRadians
+								)
 						);
 
-				public static IEulerAngle<T> operator /
+				public static EulerAngle<T> operator /
 					(
-						IEulerAngle<T> dividend,
+						EulerAngle<T> dividend,
 						T divisor
 					)
 					=> Rotation.Of
@@ -68,16 +80,28 @@ public static class EulerAngleMath
 							dividend.Z / divisor
 						);
 
-				public static IEulerAngle<T> operator /
+				public static EulerAngle<T> operator /
 					(
-						IEulerAngle<T> dividend,
-						IEulerAngle<T> divisor
+						EulerAngle<T> dividend,
+						EulerAngle<T> divisor
 					)
 					=> Rotation.Of
 						(
-							dividend.X / divisor.X,
-							dividend.Y / divisor.Y,
-							dividend.Z / divisor.Z
+							Angle.FromRadians
+								(
+									dividend.X.InRadians
+										/ divisor.X.InRadians
+								),
+							Angle.FromRadians
+								(
+									dividend.Y.InRadians
+										/ divisor.Y.InRadians
+								),
+							Angle.FromRadians
+								(
+									dividend.Z.InRadians
+										/ divisor.Z.InRadians
+								)
 						);
 			}
 	}
