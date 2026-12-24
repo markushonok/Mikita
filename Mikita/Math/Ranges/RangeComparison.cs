@@ -2,12 +2,19 @@ using System.Numerics;
 
 namespace Mikita.Math.Ranges;
 
+/// <summary>
+/// Provides inclusive membership checks for ranges.
+/// </summary>
 public static class RangeComparison
 	{
-		extension<T>(IRange<T> range)
+		extension<T>(Range<T> range)
 			where T: INumber<T>
 			{
-				public bool Includes(T number)
-					=> range.Min <= number && number <= range.Max;
+				/// <summary>
+				/// Determines whether <paramref name="value"/> lies between the
+				/// inclusive bounds of <paramref name="range"/>.
+				/// </summary>
+				public bool Includes(T value)
+					=> range.Min <= value && value <= range.Max;
 			}
 	}
