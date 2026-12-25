@@ -93,4 +93,12 @@ public static class AngleTest
 
 				stepped.Degrees.ShouldBe(4.0, tolerance: 1e-12);
 			}
+
+		[Fact]
+		public static void ConvertsRadianReadingBetweenNumericTypes()
+			{
+				var converted = Angle<double>.From(1.5f.rad);
+
+				converted.ShouldBe(1.5.rad);
+			}
 	}

@@ -3,11 +3,30 @@ using System.Numerics;
 namespace Mikita.Measurement.Temperatures;
 
 /// <summary>
-/// Converts temperatures to numeric readings on the Celsius and Fahrenheit
-/// scales.
+/// Converts temperatures to readings on other scales and between numeric
+/// types.
 /// </summary>
 public static class TemperatureConversion
 	{
+		extension<T>(Temperature<T>)
+			where T: struct, INumber<T>
+			{
+				/// <summary>
+				/// Creates a temperature whose Kelvin reading is the reading of
+				/// <paramref name="temperature"/> converted to
+				/// <typeparamref name="T"/>.
+				/// </summary>
+				public static Temperature<T> From<TSource>
+					(
+						Temperature<TSource> temperature
+					)
+					where TSource: struct, INumber<TSource>
+					=> Temperature.FromKelvins
+						(
+							T.CreateChecked(temperature.Kelvin)
+						);
+			}
+
 		extension<T>(Temperature<T> temperature)
 			where T: struct, INumber<T>
 			{

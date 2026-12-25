@@ -47,4 +47,27 @@ public static class ColorTest
 				color.Blue.ShouldBe(30u);
 				color.Alpha.ShouldBe(40u);
 			}
+
+		[Fact]
+		public static void ConvertsChannelsBetweenNumericTypes()
+			{
+				var color = Color.With
+					(
+						red: (byte) 10,
+						green: (byte) 20,
+						blue: (byte) 30,
+						alpha: (byte) 40
+					);
+
+				Color<float>.From(color).ShouldBe
+					(
+						Color.With
+							(
+								red: 10f,
+								green: 20f,
+								blue: 30f,
+								alpha: 40f
+							)
+					);
+			}
 	}

@@ -52,4 +52,18 @@ public static class AccelerationTest
 				(value / 2.0).MetersPerSecondSquared.ShouldBe(3.0);
 				(-value).MetersPerSecondSquared.ShouldBe(-6.0);
 			}
+
+		[Fact]
+		public static void ConvertsReadingBetweenNumericTypes()
+			{
+				var converted = Acceleration<double>.From
+					(
+						Acceleration.FromMetersPerSecondSquared(2.5f)
+					);
+
+				converted.ShouldBe
+					(
+						Acceleration.FromMetersPerSecondSquared(2.5)
+					);
+			}
 	}

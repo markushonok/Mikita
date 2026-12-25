@@ -65,4 +65,12 @@ public static class SpeedTest
 				start.StepTo(target, by)
 					.ShouldBe(Speed.FromMetersPerSecond(4.0));
 			}
+
+		[Fact]
+		public static void ConvertsReadingBetweenNumericTypes()
+			{
+				Speed<double>
+					.From(Speed.FromMetersPerSecond(2.5f))
+					.ShouldBe(Speed.FromMetersPerSecond(2.5));
+			}
 	}

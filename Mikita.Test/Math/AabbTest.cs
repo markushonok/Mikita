@@ -77,4 +77,36 @@ public static class AabbTest
 				octant.Min.ShouldBe(Vector.PointingTo(x: 1, y: 0, z: 3));
 				octant.Max.ShouldBe(Vector.PointingTo(x: 2, y: 2, z: 6));
 			}
+
+		[Fact]
+		public static void ConvertsBoundsBetweenNumericTypes()
+			{
+				var planar = Aabb.With
+					(
+						min: Vector.PointingTo(x: 1f, y: 2f),
+						max: Vector.PointingTo(x: 3f, y: 4f)
+					);
+				var spatial = Aabb.With
+					(
+						min: Vector.PointingTo(x: 1f, y: 2f, z: 3f),
+						max: Vector.PointingTo(x: 4f, y: 5f, z: 6f)
+					);
+
+				Aabb2D<double>.From(planar).ShouldBe
+					(
+						Aabb.With
+							(
+								min: Vector.PointingTo(x: 1.0, y: 2.0),
+								max: Vector.PointingTo(x: 3.0, y: 4.0)
+							)
+					);
+				Aabb3D<double>.From(spatial).ShouldBe
+					(
+						Aabb.With
+							(
+								min: Vector.PointingTo(x: 1.0, y: 2.0, z: 3.0),
+								max: Vector.PointingTo(x: 4.0, y: 5.0, z: 6.0)
+							)
+					);
+			}
 	}

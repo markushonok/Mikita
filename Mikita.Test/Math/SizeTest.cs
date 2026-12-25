@@ -49,4 +49,10 @@ public static class SizeTest
 		[Fact]
 		public static void DiagonalReflectsBothDimensions()
 			=> Size.Of(x: 3.0, y: 4.0).Diagonal.ShouldBe(5.0, tolerance: 1e-12);
+
+		[Fact]
+		public static void ConvertsCoordinatesBetweenNumericTypes()
+			=> Size2D<double>
+				.From(Size.Of(x: 2.5f, y: 3.5f))
+				.ShouldBe(Size.Of(x: 2.5, y: 3.5));
 	}

@@ -27,4 +27,26 @@ public static class Velocity2DTest
 				Velocity2D<double>.Zero.IsZero.ShouldBeTrue();
 				Velocity2D<double>.Zero.IsNotZero.ShouldBeFalse();
 			}
+
+		[Fact]
+		public static void ConvertsSpeedsBetweenNumericTypes()
+			{
+				var converted = Velocity2D<double>.From
+					(
+						Velocity.With
+							(
+								x: Speed.FromMetersPerSecond(1f),
+								y: Speed.FromMetersPerSecond(2f)
+							)
+					);
+
+				converted.ShouldBe
+					(
+						Velocity.With
+							(
+								x: Speed.FromMetersPerSecond(1.0),
+								y: Speed.FromMetersPerSecond(2.0)
+							)
+					);
+			}
 	}

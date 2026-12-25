@@ -65,4 +65,11 @@ public static class MassTest
 				(first * 2.0).Kilograms.ShouldBe(10.0);
 				(first / 2.0).Kilograms.ShouldBe(2.5);
 			}
+
+		[Fact]
+		public static void ConvertsKilogramReadingBetweenNumericTypes()
+			{
+				var converted = Mass<double>.From(2.5f.kg);
+				converted.ShouldBe(2.5.kg);
+			}
 	}

@@ -80,4 +80,12 @@ public static class LengthTest
 				(first / 2.0).Meters.ShouldBe(2.5);
 				(first / second).ShouldBe(2.5);
 			}
+
+		[Fact]
+		public static void ConvertsMeterReadingBetweenNumericTypes()
+			{
+				var converted = Length<double>.From(2.5f.m);
+
+				converted.ShouldBe(2.5.m);
+			}
 	}

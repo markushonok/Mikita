@@ -84,4 +84,10 @@ public static class TemperatureTest
 				(warm / 2.0).Kelvin.ShouldBe(150.0);
 				Temperature.FromKelvins(-5.0).MathAbs.Kelvin.ShouldBe(5.0);
 			}
+
+		[Fact]
+		public static void ConvertsKelvinReadingBetweenNumericTypes()
+			=> Temperature<double>
+				.From(300.5f.K)
+				.ShouldBe(300.5.K);
 	}

@@ -31,4 +31,18 @@ public static class QuaternionTest
 					.ToString(CultureInfo.InvariantCulture)
 					.ShouldBe("(1, 2, 3, 4)");
 			}
+
+		[Fact]
+		public static void ConvertsComponentsBetweenNumericTypes()
+			{
+				var converted = Quaternion<double>.From
+					(
+						Quaternion.With(w: 1f, x: 2f, y: 3f, z: 4f)
+					);
+
+				converted.ShouldBe
+					(
+						Quaternion.With(w: 1.0, x: 2.0, y: 3.0, z: 4.0)
+					);
+			}
 	}

@@ -3,10 +3,29 @@ using System.Numerics;
 namespace Mikita.Measurement.Lengths;
 
 /// <summary>
-/// Converts lengths to numeric readings in other units.
+/// Converts lengths to readings in other units and between numeric types.
 /// </summary>
 public static class LengthConversion
 	{
+		extension<T>(Length<T>)
+			where T: struct, INumber<T>
+			{
+				/// <summary>
+				/// Creates a length whose meter reading is the reading of
+				/// <paramref name="length"/> converted to
+				/// <typeparamref name="T"/>.
+				/// </summary>
+				public static Length<T> From<TSource>
+					(
+						Length<TSource> length
+					)
+					where TSource: struct, INumber<TSource>
+					=> Length.FromMeters
+						(
+							T.CreateChecked(length.Meters)
+						);
+			}
+
 		extension<T>(Length<T> length)
 			where T: struct, INumber<T>
 			{

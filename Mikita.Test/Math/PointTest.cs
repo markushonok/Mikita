@@ -25,4 +25,10 @@ public static class PointTest
 				(left != other).ShouldBeTrue();
 				left.GetHashCode().ShouldBe(right.GetHashCode());
 			}
+
+		[Fact]
+		public static void ConvertsCoordinatesBetweenNumericTypes()
+			=> Point2D<double>
+				.From(Point2D.With(x: 1.5f, y: -2.5f))
+				.ShouldBe(Point2D.With(x: 1.5, y: -2.5));
 	}

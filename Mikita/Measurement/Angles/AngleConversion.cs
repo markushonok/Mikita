@@ -3,10 +3,36 @@ using System.Numerics;
 namespace Mikita.Measurement.Angles;
 
 /// <summary>
-/// Converts angles to numeric readings in other angular units.
+/// Converts angles to readings in other angular units and between numeric
+/// types.
 /// </summary>
 public static class AngleConversion
 	{
+		extension<T>(Angle<T>)
+			where T:
+				struct,
+				INumber<T>,
+				IFloatingPointConstants<T>
+			{
+				/// <summary>
+				/// Creates an angle whose radian reading is the reading of
+				/// <paramref name="angle"/> converted to
+				/// <typeparamref name="T"/>.
+				/// </summary>
+				public static Angle<T> From<TSource>
+					(
+						Angle<TSource> angle
+					)
+					where TSource:
+						struct,
+						INumber<TSource>,
+						IFloatingPointConstants<TSource>
+					=> Angle.FromRadians
+						(
+							T.CreateChecked(angle.InRadians)
+						);
+			}
+
 		extension<T>(Angle<T> angle)
 			where T:
 				struct,

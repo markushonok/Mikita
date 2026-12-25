@@ -131,4 +131,28 @@ public static class Velocity3DTest
 
 				from.SteppedTo(to, by).ShouldBe(by);
 			}
+
+		[Fact]
+		public static void ConvertsSpeedsBetweenNumericTypes()
+			{
+				var converted = Velocity3D<double>.From
+					(
+						Velocity.With
+							(
+								x: Speed.FromMetersPerSecond(1f),
+								y: Speed.FromMetersPerSecond(2f),
+								z: Speed.FromMetersPerSecond(3f)
+							)
+					);
+
+				converted.ShouldBe
+					(
+						Velocity.With
+							(
+								x: Speed.FromMetersPerSecond(1.0),
+								y: Speed.FromMetersPerSecond(2.0),
+								z: Speed.FromMetersPerSecond(3.0)
+							)
+					);
+			}
 	}
