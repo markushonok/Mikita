@@ -9,7 +9,7 @@ public static class ColorConversion
 	{
 		public static GodotColor ToGodot<T>
 			(
-				Color<T> color
+				this Color<T> color
 			)
 			where T: struct, INumber<T>, IUnsignedNumber<T>, IMinMaxValue<T>
 			{
