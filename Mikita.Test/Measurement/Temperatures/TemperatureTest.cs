@@ -7,16 +7,16 @@ public static class TemperatureTest
 		[Fact]
 		public static void ExposesItsKelvinReading()
 			{
-				var temperature = Temperature.FromKelvins(300.5);
+				var temperature = 300.5.K;
 				temperature.Kelvin.ShouldBe(300.5);
 			}
 
 		[Fact]
 		public static void EqualReadingsAreEqual()
 			{
-				var left = Temperature.FromKelvins(300.0);
-				var right = Temperature.FromKelvins(300.0);
-				var other = Temperature.FromKelvins(301.0);
+				var left = 300.0.K;
+				var right = 300.0.K;
+				var other = 301.0.K;
 
 				left.Equals(right).ShouldBeTrue();
 				(left == right).ShouldBeTrue();
@@ -27,29 +27,37 @@ public static class TemperatureTest
 		[Fact]
 		public static void ConvertsCelsiusReadings()
 			{
-				Temperature.FromCelsius(0.0).Kelvin.ShouldBe(273.15, tolerance: 1e-9);
-				Temperature.FromCelsius(100.0).Kelvin.ShouldBe(373.15, tolerance: 1e-9);
+				var freezing = 0.0;
+				var boiling = 100.0;
+
+				Temperature.FromCelsius(freezing).Kelvin
+					.ShouldBe(273.15, tolerance: 1e-9);
+				Temperature.FromCelsius(boiling).Kelvin
+					.ShouldBe(373.15, tolerance: 1e-9);
 			}
 
 		[Fact]
 		public static void ConvertsFahrenheitReadings()
 			{
-				Temperature.FromFahrenheit(32.0).Kelvin
+				var freezing = 32.0;
+				var boiling = 212.0;
+
+				Temperature.FromFahrenheit(freezing).Kelvin
 					.ShouldBe(273.15, tolerance: 1e-9);
-				Temperature.FromFahrenheit(212.0).Kelvin
+				Temperature.FromFahrenheit(boiling).Kelvin
 					.ShouldBe(373.15, tolerance: 1e-9);
 			}
 
 		[Fact]
 		public static void ConvertsKelvinReadingsToOtherScales()
 			{
-				Temperature.FromKelvins(273.15).Celsius
+				273.15.K.Celsius
 					.ShouldBe(0.0, tolerance: 1e-9);
-				Temperature.FromKelvins(373.15).Celsius
+				373.15.K.Celsius
 					.ShouldBe(100.0, tolerance: 1e-9);
-				Temperature.FromKelvins(273.15).Fahrenheit
+				273.15.K.Fahrenheit
 					.ShouldBe(32.0, tolerance: 1e-9);
-				Temperature.FromKelvins(373.15).Fahrenheit
+				373.15.K.Fahrenheit
 					.ShouldBe(212.0, tolerance: 1e-9);
 			}
 
@@ -67,22 +75,22 @@ public static class TemperatureTest
 				var celsius = 20.0.C;
 				var fahrenheit = 68.0.F;
 
-				kelvin.ShouldBe(Temperature.FromKelvins(300.0));
-				celsius.ShouldBe(Temperature.FromCelsius(20.0));
-				fahrenheit.ShouldBe(Temperature.FromFahrenheit(68.0));
+				kelvin.Kelvin.ShouldBe(300.0);
+				celsius.Kelvin.ShouldBe(293.15, tolerance: 1e-9);
+				fahrenheit.Kelvin.ShouldBe(293.15, tolerance: 1e-9);
 			}
 
 		[Fact]
 		public static void AppliesArithmeticToKelvinReadings()
 			{
-				var warm = Temperature.FromKelvins(300.0);
-				var other = Temperature.FromKelvins(20.0);
+				var warm = 300.0.K;
+				var other = 20.0.K;
 
 				(warm + other).Kelvin.ShouldBe(320.0);
 				(warm - other).Kelvin.ShouldBe(280.0);
 				(warm * 2.0).Kelvin.ShouldBe(600.0);
 				(warm / 2.0).Kelvin.ShouldBe(150.0);
-				Temperature.FromKelvins(-5.0).MathAbs.Kelvin.ShouldBe(5.0);
+				(-5.0).K.MathAbs.Kelvin.ShouldBe(5.0);
 			}
 
 		[Fact]

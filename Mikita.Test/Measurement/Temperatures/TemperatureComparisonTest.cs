@@ -9,10 +9,10 @@ public static class TemperatureComparisonTest
 		[Fact]
 		public static void OrdersByKelvinReading()
 			{
-				var cold = Temperature.FromKelvins(273.15);
-				var sameCold = Temperature.FromKelvins(273.15);
-				var warm = Temperature.FromKelvins(300.0);
-				var sameWarm = Temperature.FromKelvins(300.0);
+				var cold = 273.15.K;
+				var sameCold = 273.15.K;
+				var warm = 300.0.K;
+				var sameWarm = 300.0.K;
 
 				cold.CompareTo(warm).ShouldBeLessThan(0);
 				warm.CompareTo(cold).ShouldBeGreaterThan(0);
@@ -28,7 +28,7 @@ public static class TemperatureComparisonTest
 		[Fact]
 		public static void RejectsNonTemperatureComparison()
 			{
-				var temperature = Temperature.FromKelvins(300.0);
+				var temperature = 300.0.K;
 
 				Should.Throw<ArgumentException>
 					(

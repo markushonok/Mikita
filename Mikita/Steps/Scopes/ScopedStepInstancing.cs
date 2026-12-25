@@ -31,22 +31,22 @@ public static class ScopedStepInstancing
 						CancellationToken cancel
 					)
 					{
-						var value = Ref.To<T>(default!);
+						IRef<T>? value = null;
 						return Walk.Of
 							(
 								[
 									Step.That
 										(
-											async token => value.SetTo
+											async token => value = Ref.To
 												(
 													await initialize(token)
 												),
-											() => release(value.Value),
+											() => release(value!.Value),
 											cancel
 										),
 									Step.NewScoped
 										(
-											() => Task.FromResult(value.Value),
+											() => Task.FromResult(value!.Value),
 											pattern
 										)
 								],

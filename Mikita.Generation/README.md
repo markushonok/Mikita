@@ -1,6 +1,6 @@
 # Mikita.Generation
 
-Source generators for Mikita.
+Source generators and analyzers for Mikita.
 
 ## Implementations manifest
 
@@ -41,7 +41,14 @@ Requirements and limits:
 
 ## Diagnostics
 
-`MIK0001`–`MIK0010` are build errors. Their identifiers and titles are listed in `AnalyzerReleases.Unshipped.md`.
+`MIK0001`–`MIK0010` are build errors raised by generation. Their identifiers and titles are listed in `AnalyzerReleases.Unshipped.md`.
+
+The package also ships Mikita usage analyzers:
+
+* `MIK0011` is an error when a literal extension such as `rad` or `m` is accessed on anything but a numeric literal. Use the corresponding static factory for non-literal values.
+* `MIK0012` warns when a static factory whose argument is a numeric literal can be replaced by that literal.
+* `MIK0013` warns when `!` is not immediately followed by a dereference that throws on null. Use `NotNull()` at the end of the expression so null cannot leak.
+* `MIK0014` warns when `NotNull()` is immediately followed by such a dereference. Use `!` there instead.
 
 ## Referencing
 

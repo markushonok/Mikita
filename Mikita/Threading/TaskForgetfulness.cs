@@ -46,7 +46,9 @@ public static class TaskForgetfulness
 					}
 
 				public void TouchException()
-					=> _ = task.Exception!;
+					{
+						var exception = task.Exception;
+					}
 			}
 
 	}

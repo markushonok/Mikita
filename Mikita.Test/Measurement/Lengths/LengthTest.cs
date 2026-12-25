@@ -7,16 +7,16 @@ public static class LengthTest
 		[Fact]
 		public static void ExposesItsMeterReading()
 			{
-				var length = Length.FromMeters(2.5);
+				var length = 2.5.m;
 				length.Meters.ShouldBe(2.5);
 			}
 
 		[Fact]
 		public static void EqualReadingsAreEqual()
 			{
-				var left = Length.FromMeters(2.5);
-				var right = Length.FromMeters(2.5);
-				var other = Length.FromMeters(3.0);
+				var left = 2.5.m;
+				var right = 2.5.m;
+				var other = 3.0.m;
 
 				left.ShouldBe(right);
 				(left == right).ShouldBeTrue();
@@ -41,22 +41,30 @@ public static class LengthTest
 		[Fact]
 		public static void CreatesLengthFromUnitsAndConvertsBack()
 			{
-				Length.FromKilometers(1.5).Meters
+				var kilometers = 1.5;
+				var centimeters = 250.0;
+				var millimeters = 2500.0;
+				var inches = 12.0;
+				var longMeters = 2500.0;
+				var meters = 2.5;
+				var inchesInMeters = 0.3048;
+
+				Length.FromKilometers(kilometers).Meters
 					.ShouldBe(1500.0, tolerance: 1e-12);
-				Length.FromCentimeters(250.0).Meters
-					.ShouldBe(2.5, tolerance: 1e-12);
-				Length.FromMillimeters(2500.0).Meters
-					.ShouldBe(2.5, tolerance: 1e-12);
-				Length.FromInches(12.0).Meters
-					.ShouldBe(0.3048, tolerance: 1e-12);
-				Length.FromMeters(2500.0).Kilometers
-					.ShouldBe(2.5, tolerance: 1e-12);
-				Length.FromMeters(2.5).Centimeters
-					.ShouldBe(250.0, tolerance: 1e-12);
-				Length.FromMeters(2.5).Millimeters
-					.ShouldBe(2500.0, tolerance: 1e-12);
-				Length.FromMeters(0.3048).Inches
-					.ShouldBe(12.0, tolerance: 1e-12);
+				Length.FromCentimeters(centimeters).Meters
+					.ShouldBe(meters, tolerance: 1e-12);
+				Length.FromMillimeters(millimeters).Meters
+					.ShouldBe(meters, tolerance: 1e-12);
+				Length.FromInches(inches).Meters
+					.ShouldBe(inchesInMeters, tolerance: 1e-12);
+				Length.FromMeters(longMeters).Kilometers
+					.ShouldBe(meters, tolerance: 1e-12);
+				Length.FromMeters(meters).Centimeters
+					.ShouldBe(centimeters, tolerance: 1e-12);
+				Length.FromMeters(meters).Millimeters
+					.ShouldBe(millimeters, tolerance: 1e-12);
+				Length.FromMeters(inchesInMeters).Inches
+					.ShouldBe(inches, tolerance: 1e-12);
 			}
 
 		[Fact]
@@ -70,8 +78,8 @@ public static class LengthTest
 		[Fact]
 		public static void AppliesArithmeticToMeterReadings()
 			{
-				var first = Length.FromMeters(5.0);
-				var second = Length.FromMeters(2.0);
+				var first = 5.0.m;
+				var second = 2.0.m;
 
 				(first + second).Meters.ShouldBe(7.0);
 				(first - second).Meters.ShouldBe(3.0);

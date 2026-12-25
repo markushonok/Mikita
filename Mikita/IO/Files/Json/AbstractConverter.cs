@@ -1,3 +1,4 @@
+using Mikita.Nulls;
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -14,7 +15,9 @@ public class AbstractConverter<TAbstraction, TImplementation>
 				Type typeToConvert,
 				JsonSerializerOptions options
 			)
-			=> JsonSerializer.Deserialize<TImplementation>(ref reader, options)!;
+			=> JsonSerializer
+				.Deserialize<TImplementation>(ref reader, options)
+				.NotNull();
 
 		public override void Write
 			(

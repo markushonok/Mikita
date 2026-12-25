@@ -1,3 +1,4 @@
+using Mikita.Nulls;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -10,7 +11,7 @@ public static class Filtering
 				this IEnumerable<T?> source
 			)
 			where T: class
-			=> source.Where(x => x != null)!;
+			=> source.Where(x => x != null).Select(x => x.NotNull());
 
 		public static IEnumerable<T> WhereNotNull<T>
 			(
@@ -28,7 +29,7 @@ public static class Filtering
 				this IAsyncEnumerable<T?> source
 			)
 			where T: class
-			=> source.Where(x => x != null)!;
+			=> source.Where(x => x != null).Select(x => x.NotNull());
 
 		public static IAsyncEnumerable<T> WhereNotNull<T>
 			(

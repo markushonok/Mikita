@@ -9,10 +9,10 @@ public static class AngleComparisonTest
 		[Fact]
 		public static void OrdersByRadianReading()
 			{
-				var smaller = Angle.FromRadians(0.5);
-				var sameSmaller = Angle.FromRadians(0.5);
-				var larger = Angle.FromRadians(1.5);
-				var sameLarger = Angle.FromRadians(1.5);
+				var smaller = 0.5.rad;
+				var sameSmaller = 0.5.rad;
+				var larger = 1.5.rad;
+				var sameLarger = 1.5.rad;
 
 				smaller.CompareTo(larger).ShouldBeLessThan(0);
 				larger.CompareTo(smaller).ShouldBeGreaterThan(0);
@@ -29,7 +29,7 @@ public static class AngleComparisonTest
 		[Fact]
 		public static void RejectsNonAngleComparison()
 			{
-				var angle = Angle.FromRadians(1.0);
+				var angle = 1.0.rad;
 
 				Should.Throw<ArgumentException>
 					(

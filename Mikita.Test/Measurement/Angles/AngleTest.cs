@@ -7,16 +7,16 @@ public static class AngleTest
 		[Fact]
 		public static void ExposesItsRadianReading()
 			{
-				var angle = Angle.FromRadians(1.5);
+				var angle = 1.5.rad;
 				angle.InRadians.ShouldBe(1.5);
 			}
 
 		[Fact]
 		public static void EqualReadingsAreEqual()
 			{
-				var left = Angle.FromRadians(1.5);
-				var right = Angle.FromRadians(1.5);
-				var other = Angle.FromRadians(2.0);
+				var left = 1.5.rad;
+				var right = 1.5.rad;
+				var other = 2.0.rad;
 
 				left.ShouldBe(right);
 				(left == right).ShouldBeTrue();
@@ -27,14 +27,19 @@ public static class AngleTest
 		[Fact]
 		public static void ConvertsReadingsBetweenUnits()
 			{
-				Angle.FromDegrees(180.0).InRadians
-					.ShouldBe(System.Math.PI, tolerance: 1e-12);
-				Angle.FromTurns(0.25).InRadians
-					.ShouldBe(System.Math.PI / 2.0, tolerance: 1e-12);
-				Angle.FromRadians(System.Math.PI).Degrees
-					.ShouldBe(180.0, tolerance: 1e-12);
-				Angle.FromRadians(System.Math.PI / 2.0).Turns
-					.ShouldBe(0.25, tolerance: 1e-12);
+				var full = 180.0;
+				var quarter = 0.25;
+				var pi = System.Math.PI;
+				var halfPi = pi / 2.0;
+
+				Angle.FromDegrees(full).InRadians
+					.ShouldBe(pi, tolerance: 1e-12);
+				Angle.FromTurns(quarter).InRadians
+					.ShouldBe(halfPi, tolerance: 1e-12);
+				Angle.FromRadians(pi).Degrees
+					.ShouldBe(full, tolerance: 1e-12);
+				Angle.FromRadians(halfPi).Turns
+					.ShouldBe(quarter, tolerance: 1e-12);
 			}
 
 		[Fact]
@@ -44,9 +49,9 @@ public static class AngleTest
 				var degrees = 90.0.deg;
 				var turns = 0.5.turns;
 
-				radians.ShouldBe(Angle.FromRadians(1.5));
-				degrees.ShouldBe(Angle.FromDegrees(90.0));
-				turns.ShouldBe(Angle.FromTurns(0.5));
+				radians.InRadians.ShouldBe(1.5);
+				degrees.Degrees.ShouldBe(90.0, tolerance: 1e-12);
+				turns.Turns.ShouldBe(0.5, tolerance: 1e-12);
 			}
 
 		[Fact]
@@ -60,8 +65,8 @@ public static class AngleTest
 		[Fact]
 		public static void AppliesArithmeticToRadianReadings()
 			{
-				var first = Angle.FromRadians(5.0);
-				var second = Angle.FromRadians(2.0);
+				var first = 5.0.rad;
+				var second = 2.0.rad;
 
 				(first + second).InRadians.ShouldBe(7.0);
 				(first - second).InRadians.ShouldBe(3.0);
@@ -75,8 +80,8 @@ public static class AngleTest
 		[Fact]
 		public static void SelectsLowerAndHigherReadings()
 			{
-				var lower = Angle.FromRadians(1.0);
-				var higher = Angle.FromRadians(2.0);
+				var lower = 1.0.rad;
+				var higher = 2.0.rad;
 
 				Angle.Min(lower, higher).ShouldBe(lower);
 				Angle.Max(lower, higher).ShouldBe(higher);
@@ -85,9 +90,9 @@ public static class AngleTest
 		[Fact]
 		public static void StepsTowardTargetByIncrement()
 			{
-				var start = Angle.FromDegrees(0.0);
-				var target = Angle.FromDegrees(10.0);
-				var by = Angle.FromDegrees(4.0);
+				var start = 0.0.deg;
+				var target = 10.0.deg;
+				var by = 4.0.deg;
 
 				var stepped = start.SteppedTo(target, by);
 

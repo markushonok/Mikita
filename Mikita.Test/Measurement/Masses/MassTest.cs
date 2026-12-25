@@ -7,16 +7,16 @@ public static class MassTest
 		[Fact]
 		public static void ExposesItsKilogramReading()
 			{
-				var mass = Mass.FromKilograms(2.5);
+				var mass = 2.5.kg;
 				mass.Kilograms.ShouldBe(2.5);
 			}
 
 		[Fact]
 		public static void EqualReadingsAreEqual()
 			{
-				var left = Mass.FromKilograms(2.5);
-				var right = Mass.FromKilograms(2.5);
-				var other = Mass.FromKilograms(3.0);
+				var left = 2.5.kg;
+				var right = 2.5.kg;
+				var other = 3.0.kg;
 
 				left.ShouldBe(right);
 				(left == right).ShouldBeTrue();
@@ -39,10 +39,17 @@ public static class MassTest
 		[Fact]
 		public static void CreatesMassFromUnitsAndConvertsBack()
 			{
-				Mass.FromKilograms(2.0).Grams.ShouldBe(2000.0, tolerance: 1e-9);
-				Mass.FromGrams(500.0).Kilograms.ShouldBe(0.5, tolerance: 1e-9);
-				Mass.FromTonnes(1.5).Kilograms.ShouldBe(1500.0, tolerance: 1e-9);
-				Mass.FromKilograms(2.0).Tonnes
+				var kilograms = 2.0;
+				var grams = 500.0;
+				var tonnes = 1.5;
+
+				Mass.FromKilograms(kilograms).Grams
+					.ShouldBe(2000.0, tolerance: 1e-9);
+				Mass.FromGrams(grams).Kilograms
+					.ShouldBe(0.5, tolerance: 1e-9);
+				Mass.FromTonnes(tonnes).Kilograms
+					.ShouldBe(1500.0, tolerance: 1e-9);
+				Mass.FromKilograms(kilograms).Tonnes
 					.ShouldBe(0.002, tolerance: 1e-12);
 			}
 
@@ -57,8 +64,8 @@ public static class MassTest
 		[Fact]
 		public static void AppliesArithmeticToKilogramReadings()
 			{
-				var first = Mass.FromKilograms(5.0);
-				var second = Mass.FromKilograms(2.0);
+				var first = 5.0.kg;
+				var second = 2.0.kg;
 
 				(first + second).Kilograms.ShouldBe(7.0);
 				(first - second).Kilograms.ShouldBe(3.0);

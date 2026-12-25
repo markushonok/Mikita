@@ -11,7 +11,7 @@ Mikita brings together reusable types for observing changes, coordinating work, 
 | [`Mikita`](Mikita/) | Core abstractions and utilities. |
 | [`Mikita.Network`](Mikita.Network/README.md) | Peer connections, correlated requests and responses, and one-way notices over LiteNetLib. |
 | [`Mikita.Godot`](Mikita.Godot/) | Godot integration for nodes, deferred execution, input, and resource access. |
-| [`Mikita.Generation`](Mikita.Generation/README.md) | A C# source generator for interface relays declared in `Implementations.toml`. |
+| [`Mikita.Generation`](Mikita.Generation/README.md) | A C# source generator for interface relays declared in `Implementations.toml` and usage analyzers for Mikita. |
 
 ## Explore the core
 

@@ -100,9 +100,9 @@ public static class Velocity3DTest
 					(
 						Position.At
 							(
-								x: Length.FromMeters(2.0),
-								y: Length.FromMeters(4.0),
-								z: Length.FromMeters(6.0)
+								x: 2.0.m,
+								y: 4.0.m,
+								z: 6.0.m
 							)
 					);
 			}

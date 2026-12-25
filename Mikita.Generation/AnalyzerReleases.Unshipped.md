@@ -15,3 +15,7 @@ MIK0007 | Mikita.Generation | Error | The live implementation requires an interf
 MIK0008 | Mikita.Generation | Error | The live implementation cannot relay a member
 MIK0009 | Mikita.Generation | Error | The live relay registry is missing
 MIK0010 | Mikita.Generation | Error | Module initializers are unavailable
+MIK0011 | Mikita.Generation | Error | Mikita literal requires a numeric literal
+MIK0012 | Mikita.Generation | Warning | Mikita static factory can be replaced by a literal
+MIK0013 | Mikita.Generation | Warning | Null-forgiving operator may leak null
+MIK0014 | Mikita.Generation | Warning | Null assertion inside an expression is redundant

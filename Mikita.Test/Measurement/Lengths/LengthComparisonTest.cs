@@ -9,10 +9,10 @@ public static class LengthComparisonTest
 		[Fact]
 		public static void OrdersByMeterReading()
 			{
-				var shorter = Length.FromMeters(1.0);
-				var sameShorter = Length.FromMeters(1.0);
-				var longer = Length.FromMeters(2.0);
-				var sameLonger = Length.FromMeters(2.0);
+				var shorter = 1.0.m;
+				var sameShorter = 1.0.m;
+				var longer = 2.0.m;
+				var sameLonger = 2.0.m;
 
 				shorter.CompareTo(longer).ShouldBeLessThan(0);
 				longer.CompareTo(shorter).ShouldBeGreaterThan(0);
@@ -29,7 +29,7 @@ public static class LengthComparisonTest
 		[Fact]
 		public static void RejectsNonLengthComparison()
 			{
-				var length = Length.FromMeters(2.0);
+				var length = 2.0.m;
 
 				Should.Throw<ArgumentException>
 					(

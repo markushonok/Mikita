@@ -52,7 +52,7 @@ public static class SpeedTest
 
 				var length = speed * TimeSpan.FromSeconds(4.0);
 
-				length.ShouldBe(Length.FromMeters(10.0));
+				length.ShouldBe(10.0.m);
 			}
 
 		[Fact]

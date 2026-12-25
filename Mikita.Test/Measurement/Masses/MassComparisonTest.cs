@@ -9,10 +9,10 @@ public static class MassComparisonTest
 		[Fact]
 		public static void OrdersByKilogramReading()
 			{
-				var light = Mass.FromKilograms(1.0);
-				var sameLight = Mass.FromKilograms(1.0);
-				var heavy = Mass.FromKilograms(2.0);
-				var sameHeavy = Mass.FromKilograms(2.0);
+				var light = 1.0.kg;
+				var sameLight = 1.0.kg;
+				var heavy = 2.0.kg;
+				var sameHeavy = 2.0.kg;
 
 				light.CompareTo(heavy).ShouldBeLessThan(0);
 				heavy.CompareTo(light).ShouldBeGreaterThan(0);
@@ -28,7 +28,7 @@ public static class MassComparisonTest
 		[Fact]
 		public static void RejectsNonMassComparison()
 			{
-				var mass = Mass.FromKilograms(2.0);
+				var mass = 2.0.kg;
 
 				Should.Throw<ArgumentException>
 					(
@@ -41,14 +41,14 @@ public static class MassComparisonTest
 			{
 				var range = Range.Between
 					(
-						min: Mass.FromKilograms(1.0),
-						max: Mass.FromKilograms(3.0)
+						min: 1.0.kg,
+						max: 3.0.kg
 					);
 
-				range.Includes(Mass.FromKilograms(1.0)).ShouldBeTrue();
-				range.Includes(Mass.FromKilograms(3.0)).ShouldBeTrue();
-				range.Includes(Mass.FromKilograms(2.0)).ShouldBeTrue();
-				range.Includes(Mass.FromKilograms(0.9)).ShouldBeFalse();
-				range.Includes(Mass.FromKilograms(3.1)).ShouldBeFalse();
+				range.Includes(1.0.kg).ShouldBeTrue();
+				range.Includes(3.0.kg).ShouldBeTrue();
+				range.Includes(2.0.kg).ShouldBeTrue();
+				range.Includes(0.9.kg).ShouldBeFalse();
+				range.Includes(3.1.kg).ShouldBeFalse();
 			}
 	}

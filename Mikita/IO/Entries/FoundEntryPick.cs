@@ -1,5 +1,6 @@
 using Mikita.IO.Files;
 using Mikita.IO.Folders;
+using Mikita.Nulls;
 using System;
 
 namespace Mikita.IO.Entries;
@@ -36,7 +37,7 @@ public static class FoundEntryPick
 								x => result = folder(x)
 							);
 
-						return result!;
+						return result.NotNull();
 					}
 			}
 
@@ -70,7 +71,7 @@ public static class FoundEntryPick
 								x => result = folder(x)
 							);
 
-						return result!;
+						return result.NotNull();
 					}
 			}
 	}
