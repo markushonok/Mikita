@@ -1,3 +1,4 @@
+using Mikita.Generation.Texts;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -14,8 +15,8 @@ public sealed class LiteralUsageAnalyzer
 		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics
 			=> ImmutableArray.Create
 				(
-					LiteralDiagnostics.NonLiteralReceiver,
-					LiteralDiagnostics.StaticFactoryReplacement
+					LiteralDiagnostic.NonLiteralReceiver,
+					LiteralDiagnostic.StaticFactoryReplacement
 				);
 
 		public override void Initialize(AnalysisContext context)
@@ -89,14 +90,22 @@ public sealed class LiteralUsageAnalyzer
 				if (number is null)
 					return;
 
+				var literal = LiteralText
+					(
+						number,
+						form.LiteralSuffix
+					);
+
 				context.ReportDiagnostic
 					(
-						Diagnostic.Create
+						LiteralDiagnostic.StaticFactoryReplacement.Create
 							(
-								LiteralDiagnostics.StaticFactoryReplacement,
 								invocation.GetLocation(),
-								invocation.ToString(),
-								LiteralText(number, form.LiteralSuffix)
+								LiteralDiagnostic.StaticFactoryReplacementText
+									(
+										invocation.ToString(),
+										literal
+									)
 							)
 					);
 			}
@@ -142,12 +151,14 @@ public sealed class LiteralUsageAnalyzer
 			)
 			=> context.ReportDiagnostic
 				(
-					Diagnostic.Create
+					LiteralDiagnostic.NonLiteralReceiver.Create
 						(
-							LiteralDiagnostics.NonLiteralReceiver,
 							location,
-							form.LiteralSuffix,
-							form.FactoryExpression
+							LiteralDiagnostic.NonLiteralReceiverText
+								(
+									form.LiteralSuffix,
+									form.FactoryExpression
+								)
 						)
 				);
 

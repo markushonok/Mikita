@@ -50,6 +50,8 @@ The package also ships Mikita usage analyzers:
 * `MIK0013` warns when `!` is not immediately followed by a dereference that throws on null. Use `NotNull()` at the end of the expression so null cannot leak.
 * `MIK0014` warns when `NotNull()` is immediately followed by such a dereference. Use `!` there instead.
 
+Diagnostic titles and messages are stored in `.ftl` catalogs next to their analyzers. A catalog accepts single-line `key = value` entries and `#` comments; `{name}` placeholders are replaced with `string.Replace`. `MessageSource.Instance` resolves a message by catalog path and key, for example `TextWith("Literals/Messages.ftl", "mik0011-message")`.
+
 ## Referencing
 
 As a package, it ships only `analyzers/dotnet/cs`, so a plain `PackageReference` is enough. As a project reference, use `OutputItemType="Analyzer"` and `ReferenceOutputAssembly="false"`.

@@ -1,3 +1,4 @@
+using Mikita.Generation.Texts;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -14,8 +15,8 @@ public sealed class NullAssertionAnalyzer
 		public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics
 			=> ImmutableArray.Create
 				(
-					NullAssertionDiagnostics.NullForgivingLeaks,
-					NullAssertionDiagnostics.NotNullInsideExpression
+					NullAssertionDiagnostic.NullForgivingLeaks,
+					NullAssertionDiagnostic.NotNullInsideExpression
 				);
 
 		public override void Initialize(AnalysisContext context)
@@ -58,10 +59,11 @@ public sealed class NullAssertionAnalyzer
 
 				context.ReportDiagnostic
 					(
-						Diagnostic.Create
+						NullAssertionDiagnostic.NullForgivingLeaks.Create
 							(
-								NullAssertionDiagnostics.NullForgivingLeaks,
-								expression.GetLocation()
+								expression.GetLocation(),
+								NullAssertionDiagnostic
+									.NullForgivingLeaksText
 							)
 					);
 			}
@@ -97,10 +99,10 @@ public sealed class NullAssertionAnalyzer
 
 				context.ReportDiagnostic
 					(
-						Diagnostic.Create
+						NullAssertionDiagnostic.NotNullInsideExpression.Create
 							(
-								NullAssertionDiagnostics.NotNullInsideExpression,
-								invocation.GetLocation()
+								invocation.GetLocation(),
+								NullAssertionDiagnostic.NotNullInsideExpressionText
 							)
 					);
 			}

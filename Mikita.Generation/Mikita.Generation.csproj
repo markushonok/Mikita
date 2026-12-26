@@ -34,4 +34,13 @@
 			PackagePath="analyzers/dotnet/cs"
 			Visible="false"/>
 	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource
+			Include="**/*.ftl"
+			Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)"
+			WithCulture="false">
+			<LogicalName>$([System.String]::Copy('%(Identity)').Replace('\', '/'))</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
 </Project>

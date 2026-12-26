@@ -1,4 +1,5 @@
 using Mikita.Generation.Nulls;
+using Mikita.Generation.Texts;
 using Microsoft.CodeAnalysis;
 
 namespace Mikita.Generation.Test.Nulls;
@@ -25,7 +26,15 @@ public static class NullAssertionTest
 
 				diagnostic.Id.ShouldBe("MIK0013");
 				diagnostic.Severity.ShouldBe(DiagnosticSeverity.Warning);
-				diagnostic.GetMessage().ShouldContain("NotNull()");
+				diagnostic.GetMessage().ShouldBe
+					(
+						MessageSource.Instance
+							.TextWith
+								(
+									"Nulls/Messages.ftl",
+									"mik0013-message"
+								)
+					);
 			}
 
 		[Fact]
@@ -128,7 +137,15 @@ public static class NullAssertionTest
 
 				diagnostic.Id.ShouldBe("MIK0014");
 				diagnostic.Severity.ShouldBe(DiagnosticSeverity.Warning);
-				diagnostic.GetMessage().ShouldContain("'!'");
+				diagnostic.GetMessage().ShouldBe
+					(
+						MessageSource.Instance
+							.TextWith
+								(
+									"Nulls/Messages.ftl",
+									"mik0014-message"
+								)
+					);
 			}
 
 		[Fact]
