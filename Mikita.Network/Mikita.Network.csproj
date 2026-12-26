@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<PackageId>Mikita.Network</PackageId>
-		<Version>0.1.0-alpha</Version>
+		<Version>0.1.0-alpha.1</Version>
 		<Authors>Markushonok</Authors>
 		<Description>Binary peer communication over LiteNetLib.</Description>
 		<PackageProjectUrl>https://github.com/markushonok/Mikita</PackageProjectUrl>
