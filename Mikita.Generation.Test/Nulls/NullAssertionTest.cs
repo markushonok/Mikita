@@ -9,16 +9,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullForgivingAtEndWarns()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-
-						static class Sample
-							{
-								static string Read(string? value)
-									=> value!;
-							}
-						""";
+				var source = Source("NullForgivingAtEndWarns.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -40,14 +31,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullForgivingBeforeMemberAccessIsAllowed()
 			{
-				const string source
-					= """
-						static class Sample
-							{
-								static int Read(string? value)
-									=> (value!).Length;
-							}
-						""";
+				var source = Source("NullForgivingBeforeMemberAccessIsAllowed.res.cs");
 
 				TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -57,14 +41,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullForgivingBeforeConditionalAccessWarns()
 			{
-				const string source
-					= """
-						static class Sample
-							{
-								static int? Read(string? value)
-									=> value!?.Length;
-							}
-						""";
+				var source = Source("NullForgivingBeforeConditionalAccessWarns.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -76,14 +53,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullForgivingBeforeCastWarns()
 			{
-				const string source
-					= """
-						static class Sample
-							{
-								static object? Read(string? value)
-									=> (object?) value!;
-							}
-						""";
+				var source = Source("NullForgivingBeforeCastWarns.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -95,22 +65,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullAssertAtEndIsAllowed()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-
-						static class Sample
-							{
-								static string Read(string? value)
-									{
-										Consume(value.NotNull());
-										return value.NotNull();
-									}
-
-								static void Consume(string value)
-									{}
-							}
-						""";
+				var source = Source("NullAssertAtEndIsAllowed.res.cs");
 
 				TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -120,16 +75,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullAssertBeforeInstanceMemberAccessWarns()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-
-						static class Sample
-							{
-								static int Read(string? value)
-									=> value.NotNull().Length;
-							}
-						""";
+				var source = Source("NullAssertBeforeInstanceMemberAccessWarns.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -151,16 +97,10 @@ public static class NullAssertionTest
 		[Fact]
 		public static void StaticNullAssertBeforeInstanceMemberAccessWarns()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-
-						static class Sample
-							{
-								static int Read(string? value)
-									=> NullAssert.NotNull(value).Length;
-							}
-						""";
+				var source = Source
+					(
+						"StaticNullAssertBeforeInstanceMemberAccessWarns.res.cs"
+					);
 
 				var diagnostic = TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -172,16 +112,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullAssertBeforeCastIsAllowed()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-
-						static class Sample
-							{
-								static object? Read(string? value)
-									=> (object?) value.NotNull();
-							}
-						""";
+				var source = Source("NullAssertBeforeCastIsAllowed.res.cs");
 
 				TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -191,17 +122,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullRefAssertInsideExpressionIsAllowed()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-						using Mikita.Structs.Referring;
-
-						static class Sample
-							{
-								static string Read(IRef<string?> value)
-									=> value.NotNull().Value.NotNull();
-							}
-						""";
+				var source = Source("NullRefAssertInsideExpressionIsAllowed.res.cs");
 
 				TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -211,23 +132,7 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullForgivingBeforeExtensionAccessWarns()
 			{
-				const string source
-					= """
-						static class Sample
-							{
-								static int Read(string? value)
-									=> value!.LengthPlusOne;
-							}
-
-						static class TextExtensions
-							{
-								extension(string value)
-									{
-										public int LengthPlusOne
-											=> value.Length + 1;
-									}
-							}
-						""";
+				var source = Source("NullForgivingBeforeExtensionAccessWarns.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
@@ -239,28 +144,13 @@ public static class NullAssertionTest
 		[Fact]
 		public static void NullAssertBeforeExtensionAccessIsAllowed()
 			{
-				const string source
-					= """
-						using Mikita.Nulls;
-
-						static class Sample
-							{
-								static int Read(string? value)
-									=> value.NotNull().LengthPlusOne;
-							}
-
-						static class TextExtensions
-							{
-								extension(string value)
-									{
-										public int LengthPlusOne
-											=> value.Length + 1;
-									}
-							}
-						""";
+				var source = Source("NullAssertBeforeExtensionAccessIsAllowed.res.cs");
 
 				TestCompilation
 					.Analyze<NullAssertionAnalyzer>(source)
 					.ShouldBeEmpty();
 			}
+
+		private static string Source(string name)
+			=> TestCompilation.Files.At("Nulls/Sources/" + name);
 	}

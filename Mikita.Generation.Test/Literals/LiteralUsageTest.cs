@@ -9,18 +9,7 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void LiteralAccessOnValueIsError()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-
-						static class Sample
-							{
-								static void Read(double value)
-									{
-										var angle = value.rad;
-									}
-							}
-						""";
+				var source = Source("LiteralAccessOnValueIsError.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source)
@@ -44,18 +33,7 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void ConditionalLiteralAccessOnValueIsError()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-
-						static class Sample
-							{
-								static void Read(double? value)
-									{
-										var angle = value?.rad;
-									}
-							}
-						""";
+				var source = Source("ConditionalLiteralAccessOnValueIsError.res.cs");
 
 				var diagnostic = TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source)
@@ -78,33 +56,7 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void NumericLiteralAccessIsAllowed()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-						using Mikita.Measurement.Lengths;
-						using Mikita.Measurement.Masses;
-						using Mikita.Measurement.Temperatures;
-
-						static class Sample
-							{
-								static void Read()
-									{
-										var radians = 100.rad;
-										var degrees = (-90.0).deg;
-										var turns = 0.5.turns;
-										var kilometers = 1.5.km;
-										var meters = 2.5.m;
-										var centimeters = 50.0.cm;
-										var millimeters = 500.0.mm;
-										var tonnes = 1.5.t;
-										var kilograms = 2.5.kg;
-										var grams = 5.0.g;
-										var kelvin = 300.0.K;
-										var celsius = 20.0.C;
-										var fahrenheit = 68.0.F;
-									}
-							}
-						""";
+				var source = Source("NumericLiteralAccessIsAllowed.res.cs");
 
 				TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source)
@@ -114,33 +66,7 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void AllLiteralFormsRejectNonLiteralReceiver()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-						using Mikita.Measurement.Lengths;
-						using Mikita.Measurement.Masses;
-						using Mikita.Measurement.Temperatures;
-
-						static class Sample
-							{
-								static void Read(double value)
-									{
-										var a = value.rad;
-										var b = value.deg;
-										var c = value.turns;
-										var d = value.km;
-										var e = value.m;
-										var f = value.cm;
-										var g = value.mm;
-										var h = value.t;
-										var i = value.kg;
-										var j = value.g;
-										var k = value.K;
-										var l = value.C;
-										var m = value.F;
-									}
-							}
-						""";
+				var source = Source("AllLiteralFormsRejectNonLiteralReceiver.res.cs");
 
 				var diagnostics = TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source);
@@ -183,33 +109,7 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void AllStaticFactoriesWarnForNumericLiteral()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-						using Mikita.Measurement.Lengths;
-						using Mikita.Measurement.Masses;
-						using Mikita.Measurement.Temperatures;
-
-						static class Sample
-							{
-								static void Read()
-									{
-										var a = Angle.FromRadians(1.0);
-										var b = Angle.FromDegrees(1.0);
-										var c = Angle.FromTurns(1.0);
-										var d = Length.FromKilometers(1.0);
-										var e = Length.FromMeters(1.0);
-										var f = Length.FromCentimeters(1.0);
-										var g = Length.FromMillimeters(1.0);
-										var h = Mass.FromTonnes(1.0);
-										var i = Mass.FromKilograms(1.0);
-										var j = Mass.FromGrams(1.0);
-										var k = Temperature.FromKelvins(1.0);
-										var l = Temperature.FromCelsius(1.0);
-										var m = Temperature.FromFahrenheit(1.0);
-									}
-							}
-						""";
+				var source = Source("AllStaticFactoriesWarnForNumericLiteral.res.cs");
 
 				var diagnostics = TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source);
@@ -256,21 +156,7 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void NonLiteralFactoryArgumentDoesNotWarn()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-						using Mikita.Measurement.Lengths;
-
-						static class Sample
-							{
-								static void Read(double value)
-									{
-										var angle = Angle.FromRadians(value);
-										var meters = Length.FromMeters(value);
-										var inches = Length.FromInches(12.0);
-									}
-							}
-						""";
+				var source = Source("NonLiteralFactoryArgumentDoesNotWarn.res.cs");
 
 				TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source)
@@ -280,18 +166,10 @@ public static class LiteralUsageTest
 		[Fact]
 		public static void SignedLiteralFactoryArgumentSuggestsParentheses()
 			{
-				const string source
-					= """
-						using Mikita.Measurement.Angles;
-
-						static class Sample
-							{
-								static void Read()
-									{
-										var angle = Angle.FromDegrees(-90.0);
-									}
-							}
-						""";
+				var source = Source
+					(
+						"SignedLiteralFactoryArgumentSuggestsParentheses.res.cs"
+					);
 
 				var diagnostic = TestCompilation
 					.Analyze<LiteralUsageAnalyzer>(source)
@@ -310,4 +188,7 @@ public static class LiteralUsageTest
 							.Replace("{literal}", "(-90.0).deg")
 					);
 			}
+
+		private static string Source(string name)
+			=> TestCompilation.Files.At("Literals/Sources/" + name);
 	}

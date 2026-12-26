@@ -11,17 +11,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void RelayImplementsTheInterface()
 			{
-				const string source
-					= """
-						namespace Sample;
-
-						public interface ICounter
-							{
-								int Value { get; set; }
-
-								string Describe(string suffix);
-							}
-						""";
+				var source = Source("RelayImplementsTheInterface.res.cs");
 
 				var result = Run(source, Manifest("Sample.ICounter", "live"));
 				var generated = result.Generated.ShouldNotBeNull();
@@ -51,19 +41,13 @@ public static class LiveGenerationTest
 				Errors(result.Diagnostics).ShouldBeEmpty();
 			}
 
-
 		[Fact]
 		public static void ConflictingReturnsUseExplicitImplementation()
 			{
-				const string source
-					= """
-					  namespace Sample;
-
-					  public interface IItem {}
-
-					  public interface IItemList
-					  	: System.Collections.Generic.IEnumerable<IItem> {}
-					  """;
+				var source = Source
+					(
+						"ConflictingReturnsUseExplicitImplementation.res.cs"
+					);
 
 				var result = Run(source, Manifest("Sample.IItemList", "live"));
 				var generated = result.Generated.ShouldNotBeNull();
@@ -79,7 +63,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void ForeignTypeIsReported()
 			{
-				const string source = "namespace Sample; public interface ICounter {}";
+				var source = Source("ICounter.res.cs");
 
 				var result = Run(source, Manifest("System.IDisposable", "live"));
 
@@ -90,8 +74,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void ClassIsReported()
 			{
-				const string source
-					= "namespace Sample; public sealed class Counter {}";
+				var source = Source("ClassIsReported.res.cs");
 
 				var result = Run(source, Manifest("Sample.Counter", "live"));
 
@@ -99,19 +82,10 @@ public static class LiveGenerationTest
 				result.Generated.ShouldBeNull();
 			}
 
-
 		[Fact]
 		public static void EventIsRelayed()
 			{
-				const string source
-					= """
-						namespace Sample;
-
-						public interface IAnnouncer
-							{
-								event System.EventHandler? Changed;
-							}
-						""";
+				var source = Source("EventIsRelayed.res.cs");
 
 				var result = Run(source, Manifest("Sample.IAnnouncer", "live"));
 				var generated = result.Generated.ShouldNotBeNull();
@@ -128,15 +102,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void IndexerIsRelayed()
 			{
-				const string source
-					= """
-						namespace Sample;
-
-						public interface IIndexed
-							{
-								string this[int index] { get; set; }
-							}
-						""";
+				var source = Source("IndexerIsRelayed.res.cs");
 
 				var result = Run(source, Manifest("Sample.IIndexed", "live"));
 				var generated = result.Generated.ShouldNotBeNull();
@@ -148,16 +114,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void GenericMethodIsRelayed()
 			{
-				const string source
-					= """
-						namespace Sample;
-
-						public interface IConverter
-							{
-								TResult Convert<TResult>(object value)
-									where TResult: class;
-							}
-						""";
+				var source = Source("GenericMethodIsRelayed.res.cs");
 
 				var result = Run(source, Manifest("Sample.IConverter", "live"));
 				var generated = result.Generated.ShouldNotBeNull();
@@ -169,20 +126,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void InheritedMembersAreRelayed()
 			{
-				const string source
-					= """
-						namespace Sample;
-
-						public interface IBase
-							{
-								int Count { get; }
-							}
-
-						public interface IDerived: IBase
-							{
-								void Run();
-							}
-						""";
+				var source = Source("InheritedMembersAreRelayed.res.cs");
 
 				var result = Run(source, Manifest("Sample.IDerived", "live"));
 				var generated = result.Generated.ShouldNotBeNull();
@@ -192,18 +136,21 @@ public static class LiveGenerationTest
 				Errors(result.Output).ShouldBeEmpty();
 			}
 
+		private static ImmutableArray<Diagnostic> Errors(Compilation compilation)
+			=> Errors(compilation.GetDiagnostics());
+
+		private static ImmutableArray<Diagnostic> Errors
+			(
+				ImmutableArray<Diagnostic> diagnostics
+			)
+			=> diagnostics
+				.Where(x => x.Severity == DiagnosticSeverity.Error)
+				.ToImmutableArray();
+
 		[Fact]
 		public static void InitOnlySetterIsReported()
 			{
-				const string source
-					= """
-						namespace Sample;
-
-						public interface IValue
-							{
-								int Value { get; init; }
-							}
-						""";
+				var source = Source("InitOnlySetterIsReported.res.cs");
 
 				var result = Run(source, Manifest("Sample.IValue", "live"));
 
@@ -214,7 +161,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void UnknownTypeIsReported()
 			{
-				const string source = "namespace Sample; public interface ICounter {}";
+				var source = Source("ICounter.res.cs");
 
 				var result = Run(source, Manifest("Sample.Missing", "live"));
 
@@ -225,7 +172,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void DuplicateTypeIsReported()
 			{
-				const string source = "namespace Sample; public interface ICounter {}";
+				var source = Source("ICounter.res.cs");
 				var manifest
 					= """
 						version = 1
@@ -248,7 +195,7 @@ public static class LiveGenerationTest
 		[Fact]
 		public static void MultipleManifestsAreReported()
 			{
-				const string source = "namespace Sample; public interface ICounter {}";
+				var source = Source("ICounter.res.cs");
 				var manifest = Manifest("Sample.ICounter", "live");
 
 				var result = Run(source, manifest, manifest);
@@ -304,17 +251,6 @@ public static class LiveGenerationTest
 				features = ["{feature}"]
 				""";
 
-		private static ImmutableArray<Diagnostic> Errors(Compilation compilation)
-			=> Errors(compilation.GetDiagnostics());
-
-		private static ImmutableArray<Diagnostic> Errors
-			(
-				ImmutableArray<Diagnostic> diagnostics
-			)
-			=> diagnostics
-				.Where(x => x.Severity == DiagnosticSeverity.Error)
-				.ToImmutableArray();
-
 		private static ImmutableArray<string> DiagnosticIds
 			(
 				ImmutableArray<Diagnostic> diagnostics
@@ -354,4 +290,7 @@ public static class LiveGenerationTest
 
 				return references.ToImmutable();
 			}
+
+		private static string Source(string name)
+			=> TestCompilation.Files.At("Live/Sources/" + name);
 	}

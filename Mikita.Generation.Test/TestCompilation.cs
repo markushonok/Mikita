@@ -1,3 +1,4 @@
+using Mikita.Generation.Texts;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
@@ -8,6 +9,9 @@ namespace Mikita.Generation.Test;
 
 public static class TestCompilation
 	{
+		public static readonly IFileTextSource Files
+			= new FileTextSource(typeof(TestCompilation).Assembly);
+
 		public static ImmutableArray<Diagnostic> Analyze<TAnalyzer>
 			(
 				string source

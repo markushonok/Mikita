@@ -24,4 +24,14 @@
 		<ProjectReference Include="..\Mikita\Mikita.csproj"/>
 		<ProjectReference Include="..\Mikita.Generation\Mikita.Generation.csproj"/>
 	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="**/*.res.cs"/>
+		<EmbeddedResource
+			Include="**/*.res.cs"
+			Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)"
+			WithCulture="false">
+			<LogicalName>$([System.String]::Copy('%(Identity)').Replace('\', '/'))</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
 </Project>

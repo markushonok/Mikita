@@ -1,0 +1,1 @@
+namespace Sample; public interface ICounter {}
