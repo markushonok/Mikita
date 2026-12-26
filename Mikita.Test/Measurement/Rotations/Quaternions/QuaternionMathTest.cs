@@ -1,3 +1,4 @@
+using Mikita.Math.Vectors;
 using Mikita.Measurement.Rotations.Quaternions;
 
 namespace Mikita.Test.Measurement.Rotations.Quaternions;
@@ -70,6 +71,27 @@ public static class QuaternionMathTest
 					);
 				value.NormSquared.ShouldBe(30.0, tolerance: 1e-12);
 				value.Norm.ShouldBe(System.Math.Sqrt(30.0), tolerance: 1e-12);
+			}
+
+		[Fact]
+		public static void RotatesVectorByUnitQuaternion()
+			{
+				var halfTurn = System.Math.Sqrt(0.5);
+				var rotation = Quaternion.With
+					(
+						w: halfTurn,
+						x: 0.0,
+						y: halfTurn,
+						z: 0.0
+					);
+				var rotated = rotation.Rotate
+					(
+						Vector.PointingTo(x: 1.0, y: 0.0, z: 0.0)
+					);
+
+				rotated.X.ShouldBe(0.0, tolerance: 1e-12);
+				rotated.Y.ShouldBe(0.0, tolerance: 1e-12);
+				rotated.Z.ShouldBe(-1.0, tolerance: 1e-12);
 			}
 
 		[Fact]

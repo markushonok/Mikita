@@ -1,4 +1,7 @@
+using Mikita.Math.Vectors;
+using Mikita.Math.Vectors.Spatial;
 using System.Numerics;
+using Vector = Mikita.Math.Vectors.Vector;
 
 namespace Mikita.Measurement.Rotations.Quaternions;
 
@@ -38,6 +41,43 @@ public static class QuaternionMath
 				/// </summary>
 				public Quaternion<T> Inverse
 					=> quaternion.Conjugate / quaternion.NormSquared;
+
+				/// <summary>
+				/// Returns the equivalent orientation whose first non-zero
+				/// component in W, X, Y, Z order is positive.
+				/// </summary>
+				public Quaternion<T> Canonical
+					=> quaternion.IsCanonical ? quaternion : -quaternion;
+
+				/// <summary>
+				/// Rotates <paramref name="vector"/> from local coordinates
+				/// into the rotated frame by a unit quaternion.
+				/// </summary>
+				public Vector3D<T> Rotate
+					(
+						Vector3D<T> vector
+					)
+					{
+						var two = T.CreateChecked(2);
+						var tx = two * (quaternion.Y * vector.Z
+							- quaternion.Z * vector.Y);
+						var ty = two * (quaternion.Z * vector.X
+							- quaternion.X * vector.Z);
+						var tz = two * (quaternion.X * vector.Y
+							- quaternion.Y * vector.X);
+						return Vector.PointingTo
+							(
+								x: vector.X + quaternion.W * tx
+									+ quaternion.Y * tz
+									- quaternion.Z * ty,
+								y: vector.Y + quaternion.W * ty
+									+ quaternion.Z * tx
+									- quaternion.X * tz,
+								z: vector.Z + quaternion.W * tz
+									+ quaternion.X * ty
+									- quaternion.Y * tx
+							);
+					}
 			}
 
 		extension<T>(Quaternion<T> quaternion)

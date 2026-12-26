@@ -33,6 +33,33 @@ public static class QuaternionTest
 			}
 
 		[Fact]
+		public static void CanonicalOrientationHasPositiveFirstComponent()
+			{
+				var opposite = Quaternion.With
+					(
+						w: 0.0,
+						x: 0.0,
+						y: -1.0,
+						z: 0.0
+					);
+
+				opposite.IsCanonical.ShouldBeFalse();
+				opposite.Canonical.ShouldBe
+					(
+						Quaternion.With
+							(
+								w: 0.0,
+								x: 0.0,
+								y: 1.0,
+								z: 0.0
+							)
+					);
+				(-Quaternion<double>.Identity).Canonical
+					.ShouldBe(Quaternion<double>.Identity);
+				Quaternion<double>.Zero.IsCanonical.ShouldBeFalse();
+			}
+
+		[Fact]
 		public static void ConvertsComponentsBetweenNumericTypes()
 			{
 				var converted = Quaternion<double>.From

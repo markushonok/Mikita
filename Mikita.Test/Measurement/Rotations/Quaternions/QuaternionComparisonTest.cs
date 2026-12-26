@@ -72,6 +72,23 @@ public static class QuaternionComparisonTest
 			}
 
 		[Fact]
+		public static void DetectsUnitQuaternionWithinTolerance()
+			{
+				var unit = Quaternion.With
+					(
+						w: 1.0,
+						x: 0.0,
+						y: 0.0,
+						z: 0.0
+					);
+
+				unit.IsUnit(1e-12).ShouldBeTrue();
+				(unit * 1.01).IsUnit(1e-6).ShouldBeFalse();
+				Quaternion<double>.Zero.IsUnit(1e-6).ShouldBeFalse();
+				(unit with {W = double.NaN}).IsUnit(1e-6).ShouldBeFalse();
+			}
+
+		[Fact]
 		public static void DetectsZeroComponents()
 			{
 				var zero = Quaternion<double>.Zero;

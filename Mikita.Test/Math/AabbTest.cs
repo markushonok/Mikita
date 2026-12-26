@@ -33,6 +33,24 @@ public static class AabbTest
 			}
 
 		[Fact]
+		public static void DetectsZeroExtentPoint()
+			{
+				var point = Aabb.With
+					(
+						min: Vector.PointingTo(x: 1.0, y: 2.0, z: 3.0),
+						max: Vector.PointingTo(x: 1.0, y: 2.0, z: 3.0)
+					);
+				var line = Aabb.With
+					(
+						min: Vector.PointingTo(x: 1.0, y: 2.0, z: 3.0),
+						max: Vector.PointingTo(x: 2.0, y: 2.0, z: 3.0)
+					);
+
+				point.IsPoint.ShouldBeTrue();
+				line.IsPoint.ShouldBeFalse();
+			}
+
+		[Fact]
 		public static void CoversContainedBoundsAndPoints()
 			{
 				var outer = Aabb.With

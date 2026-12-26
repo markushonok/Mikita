@@ -6,17 +6,25 @@ namespace Mikita.Math.Aabbs;
 
 public static class AabbPoint
 	{
-		public static Vector2D<T> Center<T>
-			(
-				this Aabb2D<T> aabb
-			)
+		extension<T>(Aabb2D<T> aabb)
 			where T: struct, INumber<T>
-			=> (aabb.Min + aabb.Max) / T.CreateChecked(2);
+			{
+				public Vector2D<T> Center()
+					=> (aabb.Min + aabb.Max) / T.CreateChecked(2);
+			}
 
-		public static Vector3D<T> Center<T>
-			(
-				this Aabb3D<T> aabb
-			)
+		extension<T>(Aabb3D<T> aabb)
 			where T: struct, INumber<T>
-			=> (aabb.Min + aabb.Max) / T.CreateChecked(2);
+			{
+				public Vector3D<T> Center()
+					=> (aabb.Min + aabb.Max) / T.CreateChecked(2);
+
+				/// <summary>
+				/// Determines whether the box has zero extent on every axis.
+				/// </summary>
+				public bool IsPoint
+					=> aabb.Min.X == aabb.Max.X
+						&& aabb.Min.Y == aabb.Max.Y
+						&& aabb.Min.Z == aabb.Max.Z;
+			}
 	}
