@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<PackageId>Mikita.Generation</PackageId>
-		<Version>0.1.0-alpha.1</Version>
+		<Version>0.1.0-alpha.2</Version>
 		<Authors>Markushonok</Authors>
 		<Description>Source generators and analyzers for Mikita.</Description>
 		<PackageProjectUrl>https://github.com/markushonok/Mikita</PackageProjectUrl>
